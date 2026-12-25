@@ -96,6 +96,10 @@ function finish(){
 function answer(t){
   var s=t.toLowerCase();
   var budget=parseBudget(s);
+  if(/bacch|bachch|ghar banana|family|parivaar|parivar/.test(s))
+    return 'Baccho ke liye ghar banana hai to Rewari me sector wali jagah sabse sahi rahegi — school, park aur bazaar paas, aur kagaz pakke.\nAnsal Town Sector 19 aur HUDA sectors iske liye achhe hain. Budget bataiye, main sahi size aur jagah suggest karta hoon.';
+  if(/mehenga|mahenga|sasta|kam rate|budget kam/.test(s))
+    return 'Samajh gaya, Ansal ka rate zyada lag raha hai. Saste option me Kosli Road par ₹75,000/gaj hai, aur Galaxy Homes-2 / Pyramid me chhote size ke plot budget me fit ho sakte hain.\nApna budget bataiye, main usi hisab se best option deta hoon — rate invent nahi karunga, live confirm karke bataunga.';
   if(budget&&/(budget|tak|mein|me|under|andar)/.test(s))return recommend(budget);
   var calc=s.match(/(\d+)\s*(gaj|gaz|गज)/);
   if(calc&&/(ansal|kosli|rate|hisab|hisaab|total|kitna)/.test(s)){
@@ -119,10 +123,6 @@ function answer(t){
   if(/visit|dekhna|site|आना/.test(s))return 'Site visit fix karte hain. Pehle requirement note kar leta hoon.';
   if(/rate|price|daam|kimat|plot|प्लॉट|रेट/.test(s))
     return 'Live listings:\n'+LISTINGS.map(listingText).join('\n')+'\n\nApna budget bataiye, main aapke budget ke hisab se best option suggest karunga.';
-  if(/bacch|bachch|ghar banana|family|parivaar|parivar/.test(s))
-    return 'Baccho ke liye ghar banana hai to Rewari me sector wali jagah sabse sahi rahegi — school, park aur bazaar paas, aur kagaz pakke.\nAnsal Town Sector 19 aur HUDA sectors iske liye achhe hain. Budget bataiye, main sahi size aur jagah suggest karta hoon.';
-  if(/mehenga|mahenga|sasta|kam rate|budget kam/.test(s))
-    return 'Samajh gaya, Ansal ka rate zyada lag raha hai. Saste option me Kosli Road par ₹75,000/gaj hai, aur Galaxy Homes-2 / Pyramid me chhote size ke plot budget me fit ho sakte hain.\nApna budget bataiye, main usi hisab se best option deta hoon — rate invent nahi karunga, live confirm karke bataunga.';
   if(/namaste|hello|hi|hey|ram ram|नमस्ते/.test(s))
     return 'Namaste! 🙏 Main SureNest AI Assistant hoon.\nPlot, shop, lease ya sector map — kya chahiye? Budget bataiye to best option suggest karunga.';
   if(/thank|dhanyavaad|shukriya|धन्यवाद/.test(s))return 'Dhanyavaad! 🙏 Kuch aur chahiye to likhiye, ya seedha WhatsApp karein: 98020 23536.';
