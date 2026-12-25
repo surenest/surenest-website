@@ -1,68 +1,130 @@
-/* SureNest AI Assistant - free on-website chat agent.
-   Answers listings/rates/maps, qualifies budget+requirement,
-   collects name+mobile, sends lead report to WhatsApp 9802023536. */
+/* SureNest AI Assistant v2 — smart property chat agent.
+   Hindi / Hinglish / English. Budget matching, rate calculator,
+   guided qualification, chat report to WhatsApp 9802023536. */
 (function(){
 var WA='919802023536';
+var LISTINGS=[
+ {id:'ansal',name:'Ansal Town Sector 19 Plot',area:'Ansal Town, Sector 19, Rewari',size:358,rate:85000,type:'residential plot',total:30430000},
+ {id:'kosli',name:'Kosli Road Commercial Plot',area:'Kosli–Rewari Road, Rewari',size:305,rate:75000,type:'commercial plot',total:22875000},
+ {id:'galaxy',name:'Galaxy Homes-2 Plots',area:'Rewari',type:'residential plot',rate:null},
+ {id:'pyramid',name:'Pyramid Plots',area:'Rewari',type:'residential plot',rate:null},
+ {id:'tathastu',name:'Tathastu MQ Units',area:'Rewari',type:'MQ unit',rate:null},
+ {id:'aiims',name:'AIIMS Rewari Shops',area:'AIIMS Rewari',type:'commercial shop',rate:null}
+];
+function fmt(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
+function parseBudget(s){
+  s=(''+s).toLowerCase().replace(/,/g,'');
+  var m=s.match(/([\d.]+)\s*(crore|cr|करोड़)/);if(m)return parseFloat(m[1])*1e7;
+  m=s.match(/([\d.]+)\s*(lakh|lac|l|लाख)/);if(m)return parseFloat(m[1])*1e5;
+  m=s.match(/([\d.]+)\s*(hazar|हजार)/);if(m)return parseFloat(m[1])*1e3;
+  m=s.match(/(\d{6,})/);if(m)return parseFloat(m[1]);
+  return null;
+}
 var css=[
-'#sn-chat-btn{position:fixed;right:16px;bottom:78px;z-index:999;background:linear-gradient(180deg,#e8cf8f,#c9a24b);color:#241a05;border:0;border-radius:999px;padding:14px 20px;font-weight:900;font-size:15px;box-shadow:0 10px 26px rgba(0,0,0,.28);cursor:pointer;font-family:inherit}',
-'#sn-chat{position:fixed;right:14px;bottom:140px;z-index:1000;width:min(380px,calc(100vw - 28px));height:min(560px,calc(100dvh - 170px));background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden;border:2px solid #c9a24b;font-family:inherit}',
+'#sn-chat-btn{position:fixed;right:16px;bottom:78px;z-index:999;background:linear-gradient(180deg,#e8cf8f,#c9a24b);color:#241a05;border:0;border-radius:999px;padding:15px 22px;font-weight:900;font-size:16px;box-shadow:0 12px 30px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;animation:snPulse 2.4s infinite}',
+'@keyframes snPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}',
+'#sn-chat{position:fixed;right:12px;bottom:146px;z-index:1000;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100dvh - 180px));background:#fff;border-radius:22px;box-shadow:0 26px 64px rgba(0,0,0,.38);display:none;flex-direction:column;overflow:hidden;border:2px solid #c9a24b;font-family:inherit}',
 '#sn-chat.open{display:flex}',
 '#sn-head{background:linear-gradient(140deg,#071f17,#0f4a36);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}',
-'#sn-head img{height:52px;background:#fff;border-radius:10px;padding:3px}',
-'#sn-head b{font-family:Georgia,serif;letter-spacing:.05em}',
-'#sn-head small{color:#e8cf8f;display:block}',
-'#sn-close{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}',
+'#sn-head img{height:54px;background:#fff;border-radius:10px;padding:3px}',
+'#sn-head b{font-family:Georgia,serif;letter-spacing:.04em;font-size:17px}',
+'#sn-head small{color:#e8cf8f;display:block;font-size:12px}',
+'#sn-close{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}',
 '#sn-msgs{flex:1;overflow-y:auto;padding:16px;background:#faf7ef;display:flex;flex-direction:column;gap:10px}',
-'.sn-m{max-width:85%;padding:11px 14px;border-radius:16px;line-height:1.5;font-size:15px;white-space:pre-line}',
+'.sn-m{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.55;font-size:15px;white-space:pre-line;word-wrap:break-word}',
 '.sn-bot{background:#fff;border:1px solid #e7dfca;align-self:flex-start;border-bottom-left-radius:4px}',
 '.sn-user{background:#0a2e22;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}',
+'.sn-typing{color:#8a7a4a;font-style:italic}',
 '#sn-quick{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#faf7ef;border-top:1px solid #e7dfca}',
-'#sn-quick button{border:1.5px solid #c9a24b;background:#fff;color:#0a2e22;border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer;font-family:inherit}',
+'#sn-quick button{border:1.5px solid #c9a24b;background:#fff;color:#0a2e22;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}',
 '#sn-form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #e7dfca}',
-'#sn-input{flex:1;border:1.5px solid #e7dfca;border-radius:999px;padding:12px 16px;font-size:15px;font-family:inherit;min-width:0}',
-'#sn-send{background:#25d366;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer;font-family:inherit}'
+'#sn-input{flex:1;border:1.5px solid #e7dfca;border-radius:999px;padding:13px 16px;font-size:16px;font-family:inherit;min-width:0}',
+'#sn-send{background:#25d366;color:#fff;border:0;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;font-family:inherit}'
 ].join('');
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var btn=document.createElement('button');btn.id='sn-chat-btn';btn.textContent='💬 AI Assistant';document.body.appendChild(btn);
 var box=document.createElement('div');box.id='sn-chat';
-box.innerHTML='<div id="sn-head"><img src="/surenest-logo.webp" alt="SureNest"><div><b>SureNest AI Assistant</b><small>● Online — plots, rates, maps</small></div><button id="sn-close" aria-label="Close">×</button></div><div id="sn-msgs"></div><div id="sn-quick"></div><form id="sn-form"><input id="sn-input" placeholder="Apna sawal likhein..." autocomplete="off"><button id="sn-send" type="submit">Send</button></form>';
+box.innerHTML='<div id="sn-head"><img src="/surenest-logo.webp" alt="SureNest"><div><b>SureNest AI Assistant</b><small>● Online — Hindi / Hinglish / English</small></div><button id="sn-close" aria-label="Close">×</button></div><div id="sn-msgs"></div><div id="sn-quick"></div><form id="sn-form"><input id="sn-input" placeholder="Likhein: mujhe plot chahiye..." autocomplete="off"><button id="sn-send" type="submit">Send</button></form>';
 document.body.appendChild(box);
 var msgs=box.querySelector('#sn-msgs'),quick=box.querySelector('#sn-quick'),input=box.querySelector('#sn-input');
-var lead={name:'',mobile:'',budget:'',requirement:'',interest:''},step='',log=[];
-function add(text,who){var d=document.createElement('div');d.className='sn-m '+(who==='user'?'sn-user':'sn-bot');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;log.push((who==='user'?'Customer: ':'Assistant: ')+text);}
-function setQuick(list){quick.innerHTML='';list.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){handle(q);};quick.appendChild(b);});}
-var MENU=['Plot rates','Sector maps','Lease land','Site visit book karein'];
+var lead={name:'',mobile:'',budget:'',budgetNum:null,requirement:'',interest:'',purpose:''},step='',log=[];
+function add(text,who){var d=document.createElement('div');d.className='sn-m '+(who==='user'?'sn-user':'sn-bot');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;log.push((who==='user'?'Customer: ':'Assistant: ')+text);return d;}
+function bot(text,delay){
+  var t=add('SureNest likh raha hai...','bot');t.classList.add('sn-typing');
+  setTimeout(function(){t.classList.remove('sn-typing');t.textContent=text;msgs.scrollTop=msgs.scrollHeight;log[log.length-1]='Assistant: '+text;},delay||650);
+}
+function setQuick(list){quick.innerHTML='';(list||[]).forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){handle(q);};quick.appendChild(b);});}
+var MENU=['🏡 Plot chahiye','💰 Rates batao','🗺️ Sector maps','🔑 Lease / Rent','📅 Site visit'];
 function menu(){setQuick(MENU);}
+function listingText(l){
+  var t='• '+l.name+' — '+l.area;
+  if(l.size)t+='\n  Size: '+l.size+' gaj';
+  if(l.rate)t+='\n  Rate: '+fmt(l.rate)+'/gaj | Total approx. '+fmt(l.total);
+  else t+='\n  Latest rate live confirm karke bataya jayega';
+  return t;
+}
+function recommend(budget){
+  var fits=LISTINGS.filter(function(l){return !l.total||l.total<=budget*1.15;});
+  var priced=LISTINGS.filter(function(l){return l.total&&l.total<=budget*1.15;});
+  var t='Budget '+fmt(budget)+' ke hisab se best options:\n';
+  if(priced.length)t+=priced.map(listingText).join('\n')+'\n';
+  t+='• Galaxy Homes-2 / Pyramid / Tathastu MQ — inke latest rates aapke budget me fit karke live confirm karenge\n';
+  if(budget<5000000)t+='\nSach baat: is budget me Rewari me chhota plot ya DDJAY/affordable scheme sahi rahegi. Hum buyer-first search karke sahi seller dhundhenge.';
+  else if(budget<15000000)t+='\nIs budget me achhe residential options mil sakte hain. Area preference bataiye — Ansal side, Kosli Road side ya Dharuhera?';
+  else t+='\nIs budget me premium options khule hain. Site visit fix karte hain?';
+  return t;
+}
 function askLead(interest){
-  lead.interest=interest||lead.interest;step='name';
-  add('Bahut badhiya. Main aapki requirement Gorav ji tak report ke saath pahuncha dunga.\nPehle apna naam bataiye?','bot');setQuick([]);
+  if(interest)lead.interest=interest;
+  step='name';setQuick([]);
+  bot('Perfect. Main aapki requirement ki report bana kar Gorav ji ko bhej dunga, woh khud call karke sahi rate aur availability confirm karenge.\n\nPehle apna naam bataiye?');
 }
 function finish(){
   step='';
-  var report='🆕 Website Chat Lead Report\n'+
-    'Naam: '+lead.name+'\nMobile: '+lead.mobile+'\nBudget: '+(lead.budget||'-')+
-    '\nRequirement: '+(lead.requirement||'-')+'\nInterest: '+(lead.interest||'-')+
-    '\n\n— Chat Summary —\n'+log.slice(-14).join('\n');
+  var report='🆕 Website AI Chat — Lead Report\n'+
+    'Naam: '+lead.name+'\nMobile: '+lead.mobile+
+    '\nBudget: '+(lead.budget||'-')+(lead.budgetNum?' ('+fmt(lead.budgetNum)+')':'')+
+    '\nRequirement: '+(lead.requirement||'-')+
+    '\nInterest: '+(lead.interest||'-')+
+    '\nPage: '+location.href+
+    '\n\n— Poori Chat —\n'+log.slice(-18).join('\n');
   try{var all=JSON.parse(localStorage.getItem('surenest_chat_leads')||'[]');all.push({at:new Date().toISOString(),lead:lead,report:report});localStorage.setItem('surenest_chat_leads',JSON.stringify(all));}catch(e){}
-  add('Dhanyavaad '+lead.name+' ji! Aapki requirement note ho gayi hai.\nAb neeche button dabaiye — aapki poori chat report WhatsApp par SureNest tak pahunch jayegi, aur hum jald call karenge.','bot');
-  setQuick(['📲 WhatsApp par report bhejein','Plot rates','Sector maps']);
   box.dataset.report=report;
+  bot('Dhanyavaad '+lead.name+' ji! ✅\nAapki report taiyaar hai:\n• Budget: '+(lead.budget||'-')+'\n• Requirement: '+(lead.requirement||'-')+'\n\nAb neeche wala button dabaiye — report seedha SureNest ke WhatsApp par jayegi aur hum jald call karenge.');
+  setQuick(['📲 WhatsApp par report bhejein','💰 Rates batao','🗺️ Sector maps']);
 }
 function answer(t){
   var s=t.toLowerCase();
-  if(/ansal/.test(s))return 'Ansal Town, Sector 19, Rewari — 358 gaj plot\nRate: ₹85,000 per gaj\nTotal approx. ₹3,04,30,000\nSite visit aur document check SureNest arrange karega.';
-  if(/kosli/.test(s))return 'Kosli–Rewari Road, Rewari — 305 gaj main-road commercial plot, 2-side open\nRate: ₹75,000 per gaj\nTotal approx. ₹2,28,75,000';
-  if(/galaxy/.test(s))return 'Galaxy Homes-2, Rewari me residential plots available hain. Latest rate live confirm karke bataya jayega — RERA details booking se pehle verify hongi.';
-  if(/pyramid/.test(s))return 'Pyramid, Rewari me premium residential plots available hain. Latest rate live confirm karke bataya jayega.';
-  if(/tathastu|mq/.test(s))return 'Tathastu MQ units Rewari me available hain. Latest rate live confirm karke bataya jayega.';
-  if(/aiims|shop|dukan/.test(s))return 'AIIMS Rewari ke paas shops available hain — retail, pharmacy, food ke liye achhi location. Latest rate aur availability live confirm hogi.';
-  if(/lease|rent|kiraya|acre|workshop/.test(s))return 'Lease requirement: approx. 1 acre on-road land, Gurugram–Pataudi–Rewari route, 10 saal lease, workshop purpose.\nRent budget: ₹1–1.5 lakh/month, CLU aur boundary wall provided.\nAgar aapke paas land hai to details share kijiye.';
-  if(/map|sector|master plan/.test(s))return 'Rewari ke saare 107 sector maps hamari website par hain — surenest.in/maps.html\nMaster Plan PDF wahi se sidha download bhi hota hai.\nKaun se sector ka map chahiye? Naam likhiye.';
-  if(/rate|price|daam|kimat|plot/.test(s))return 'Live listings:\n• Ansal Town 358 gaj — ₹85,000/gaj\n• Kosli Road 305 gaj commercial — ₹75,000/gaj\n• Galaxy Homes-2 / Pyramid / Tathastu MQ — latest rate on request\n• AIIMS shops — latest rate on request\nKaun si property ki details chahiye?';
-  if(/visit|dekhna|site/.test(s))return 'Site visit arrange kar dete hain. Aapki requirement note karke report bhej deta hoon.';
-  if(/namaste|hello|hi|hey|ram ram/.test(s))return 'Namaste! Main SureNest AI Assistant hoon. Plot rates, sector maps ya lease — kya jaankari chahiye?';
-  if(/thank|dhanyavaad|shukriya/.test(s))return 'Dhanyavaad! Kuch aur jaankari chahiye to likhiye, ya WhatsApp karein: 98020 23536.';
-  return 'Samajh gaya. Is par sahi jaankari ke liye aapki requirement note kar leta hoon, taaki Gorav ji khud call karke sahi rate aur availability bata sakein.';
+  var budget=parseBudget(s);
+  if(budget&&/(budget|tak|mein|me|under|andar)/.test(s))return recommend(budget);
+  var calc=s.match(/(\d+)\s*(gaj|gaz|गज)/);
+  if(calc&&/(ansal|kosli|rate|hisab|hisaab|total|kitna)/.test(s)){
+    var g=parseInt(calc[1],10);
+    return 'Hisaab:\n• Ansal rate '+fmt(85000)+'/gaj par '+g+' gaj = '+fmt(g*85000)+'\n• Kosli Road rate '+fmt(75000)+'/gaj par '+g+' gaj = '+fmt(g*75000)+'\nRegistry aur charges alag se lagenge, woh visit par saaf bata diye jayenge.';
+  }
+  if(/ansal|अंसल/.test(s))return listingText(LISTINGS[0])+'\n\nSite visit arrange karun?';
+  if(/kosli|कोसली/.test(s))return listingText(LISTINGS[1])+'\n\nMain-road commercial hai, showroom ke liye best. Site visit arrange karun?';
+  if(/galaxy|गैलेक्सी/.test(s))return listingText(LISTINGS[2])+'\nRERA details booking se pehle verify hongi. Budget bataiye, fit karke deta hoon.';
+  if(/pyramid|पिरामिड/.test(s))return listingText(LISTINGS[3])+'\nBudget bataiye, sahi size suggest karta hoon.';
+  if(/tathastu|mq|तथास्तु/.test(s))return listingText(LISTINGS[4]);
+  if(/aiims|एम्स|shop|dukan|दुकान/.test(s))return listingText(LISTINGS[5])+'\nRetail, pharmacy, food ke liye footfall wali location hai.';
+  if(/lease|rent|kiraya|किराया|acre|workshop|godown|warehouse/.test(s))
+    return 'Lease ke liye:\n• Hamari requirement: approx. 1 acre on-road land, Gurugram–Pataudi–Rewari route, 10 saal lease, workshop purpose\n• Rent budget: ₹1–1.5 lakh/month, CLU + boundary wall provided\n\nAgar aapke paas land hai, ya aapko lease par chahiye — details bataiye, report bhej deta hoon.';
+  if(/map|sector|master plan|नक्शा|मैप/.test(s))
+    return 'Rewari ke saare 107 sector maps yahin hain:\nsurenest.in/maps.html\nMaster Plan PDF wahi se sidha download hota hai.\nKaun se sector ka map chahiye? Naam likhiye, link deta hoon.';
+  if(/document|paper|kagaz|jamabandi|mutation|registry|रजिस्ट्री|कागज/.test(s))
+    return 'Plot lene se pehle ye kagaz zaroor check karein:\n1. Sale deed chain (purani registry)\n2. Latest jamabandi + mutation\n3. Loan / court case check\n4. Colony/sector approval, RERA (flats me)\n\nSureNest har deal me ye check karke hi recommend karta hai — token se pehle.';
+  if(/sell|bechna|बेचना|mera plot/.test(s))
+    return 'Aap apni property bechna chahte hain? Bahut badhiya — hum buyer-first kaam karte hain, matlab pehle buyer, phir deal.\nProperty ki location, size aur expected rate bataiye, report bana deta hoon.';
+  if(/visit|dekhna|site|आना/.test(s))return 'Site visit fix karte hain. Pehle requirement note kar leta hoon.';
+  if(/rate|price|daam|kimat|plot|प्लॉट|रेट/.test(s))
+    return 'Live listings:\n'+LISTINGS.map(listingText).join('\n')+'\n\nApna budget bataiye, main aapke budget ke hisab se best option suggest karunga.';
+  if(/namaste|hello|hi|hey|ram ram|नमस्ते/.test(s))
+    return 'Namaste! 🙏 Main SureNest AI Assistant hoon.\nPlot, shop, lease ya sector map — kya chahiye? Budget bataiye to best option suggest karunga.';
+  if(/thank|dhanyavaad|shukriya|धन्यवाद/.test(s))return 'Dhanyavaad! 🙏 Kuch aur chahiye to likhiye, ya seedha WhatsApp karein: 98020 23536.';
+  if(/call|phone|number|contact|whatsapp/.test(s))return 'SureNest se seedha baat karein:\n📞 Call/WhatsApp: 98020 23536\n✉️ support@surenest.in\nOpen: roz subah 8 – raat 10';
+  if(budget)return recommend(budget);
+  return 'Samajh gaya. Sahi jaankari ke liye ek cheez bataiye — aapka budget kitna hai aur kis area me chahiye? Main best option suggest karke report bhej dunga.';
 }
 function handle(text){
   text=(text||'').trim();if(!text)return;
@@ -70,29 +132,35 @@ function handle(text){
   if(text.indexOf('WhatsApp par report')>-1){
     var r=box.dataset.report||('Website chat enquiry\n'+log.join('\n'));
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(r),'_blank');
-    add('Report WhatsApp par khul gayi hai — wahan Send dabate hi SureNest tak pahunch jayegi.','bot');menu();return;
+    bot('Report WhatsApp par khul gayi hai — wahan Send dabate hi SureNest tak pahunch jayegi. Dhanyavaad! 🙏');menu();return;
   }
-  if(step==='name'){lead.name=text;step='mobile';add('Dhanyavaad '+text+' ji. Apna mobile number bataiye (10 digit)?','bot');return;}
+  if(step==='name'){lead.name=text;step='mobile';bot('Dhanyavaad '+text+' ji. Apna 10-digit mobile number bataiye?');return;}
   if(step==='mobile'){
-    var digits=text.replace(/\D/g,'');
-    if(digits.length<10){add('Mobile number sahi nahi lag raha. 10 digit ka number dobara likhiye?','bot');return;}
-    lead.mobile=digits.slice(-10);step='budget';add('Budget kitna hai? (jaise 50 lakh, 1 crore)','bot');setQuick(['50 lakh tak','50 lakh – 1 crore','1 crore se upar']);return;
+    var d=text.replace(/\D/g,'');
+    if(d.length<10){bot('Number sahi nahi lag raha. 10-digit mobile number dobara likhiye?');return;}
+    lead.mobile=d.slice(-10);step='budget';
+    bot('Budget kitna hai?');setQuick(['50 lakh tak','50 lakh – 1 crore','1 – 3 crore','3 crore se upar']);return;
   }
-  if(step==='budget'){lead.budget=text;step='requirement';add('Requirement bataiye — area, size aur kab lena hai? (jaise Ansal me 200 gaj, 1 mahine me)','bot');setQuick([]);return;}
+  if(step==='budget'){
+    lead.budget=text;lead.budgetNum=parseBudget(text);step='requirement';setQuick([]);
+    var extra=lead.budgetNum?'\n\n'+recommend(lead.budgetNum):'';
+    bot('Note kar liya.'+extra+'\n\nAb requirement bataiye — area, size aur kab lena hai?');return;
+  }
   if(step==='requirement'){lead.requirement=text;finish();return;}
   var s=text.toLowerCase();
-  add(answer(text),'bot');
-  if(/visit|book|details chahiye|rate on request|land hai|share kijiye/.test(s)||/site visit/.test(s)){askLead(text);return;}
-  if(/ansal|kosli|galaxy|pyramid|tathastu|aiims|lease/.test(s)){setQuick(['Site visit book karein','Plot rates','Sector maps']);return;}
-  menu();
+  if(/site visit|visit book|details chahiye|report bhej/.test(s)){askLead(text);return;}
+  bot(answer(text));
+  if(/ansal|kosli|galaxy|pyramid|tathastu|aiims|lease|sell|bechna/.test(s))setQuick(['📅 Site visit book karein','💰 Rates batao','🗺️ Sector maps']);
+  else menu();
 }
 box.querySelector('#sn-form').onsubmit=function(e){e.preventDefault();handle(input.value);};
 btn.onclick=function(){
   box.classList.toggle('open');
   if(box.classList.contains('open')&&!log.length){
-    add('Namaste! Main SureNest AI Assistant hoon 🏡\nPlots in Rewari — rates, sector maps, lease, site visit. Kya jaankari chahiye?','bot');menu();
+    bot('Namaste! 🙏 Main SureNest AI Assistant hoon.\nRewari me plot, shop, lease ya sector map — jo chahiye bataiye. Budget bataoge to best option suggest karunga.',300);
+    menu();
   }
-  if(box.classList.contains('open'))input.focus();
+  if(box.classList.contains('open'))setTimeout(function(){input.focus();},350);
 };
 box.querySelector('#sn-close').onclick=function(){box.classList.remove('open');};
 })();
