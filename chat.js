@@ -119,6 +119,10 @@ function answer(t){
   if(/visit|dekhna|site|आना/.test(s))return 'Site visit fix karte hain. Pehle requirement note kar leta hoon.';
   if(/rate|price|daam|kimat|plot|प्लॉट|रेट/.test(s))
     return 'Live listings:\n'+LISTINGS.map(listingText).join('\n')+'\n\nApna budget bataiye, main aapke budget ke hisab se best option suggest karunga.';
+  if(/bacch|bachch|ghar banana|family|parivaar|parivar/.test(s))
+    return 'Baccho ke liye ghar banana hai to Rewari me sector wali jagah sabse sahi rahegi — school, park aur bazaar paas, aur kagaz pakke.\nAnsal Town Sector 19 aur HUDA sectors iske liye achhe hain. Budget bataiye, main sahi size aur jagah suggest karta hoon.';
+  if(/mehenga|mahenga|sasta|kam rate|budget kam/.test(s))
+    return 'Samajh gaya, Ansal ka rate zyada lag raha hai. Saste option me Kosli Road par ₹75,000/gaj hai, aur Galaxy Homes-2 / Pyramid me chhote size ke plot budget me fit ho sakte hain.\nApna budget bataiye, main usi hisab se best option deta hoon — rate invent nahi karunga, live confirm karke bataunga.';
   if(/namaste|hello|hi|hey|ram ram|नमस्ते/.test(s))
     return 'Namaste! 🙏 Main SureNest AI Assistant hoon.\nPlot, shop, lease ya sector map — kya chahiye? Budget bataiye to best option suggest karunga.';
   if(/thank|dhanyavaad|shukriya|धन्यवाद/.test(s))return 'Dhanyavaad! 🙏 Kuch aur chahiye to likhiye, ya seedha WhatsApp karein: 98020 23536.';
@@ -138,7 +142,7 @@ function brainAsk(userText,fallback){
     .then(function(txt){
       if(done)return;done=true;clearTimeout(timer);
       txt=(txt||'').trim();
-      if(!txt||/free limit|unlimited replies|error/i.test(txt))txt=fallback;
+      if(!txt||txt.length<8||/free limit|unlimited replies|error|404|not found|wait \d+ seconds|\"status\"/i.test(txt))txt=fallback;
       if(txt.length>900)txt=txt.slice(0,900);
       t.classList.remove('sn-typing');t.textContent=txt;
       log[log.length-1]='Assistant: '+txt;msgs.scrollTop=msgs.scrollHeight;
