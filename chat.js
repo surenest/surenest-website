@@ -174,13 +174,19 @@ function handle(text){
   else menu();
 }
 box.querySelector('#sn-form').onsubmit=function(e){e.preventDefault();handle(input.value);};
+function greet(){
+  if(log.length)return;
+  bot('Namaste! 🙏 SureNest me aapka swagat hai, dhanyavaad aap aaye.\nMain aapki kya help kar sakta hoon?\n\nPlot, shop, lease ya sector map — jo chahiye bejhijhak bataiye. Sahi rate aur verified kagaz ke saath jawab milega, ye SureNest ka bharosa hai.',300);
+  menu();
+}
 btn.onclick=function(){
   box.classList.toggle('open');
-  if(box.classList.contains('open')&&!log.length){
-    bot('Namaste! 🙏 Main SureNest AI Assistant hoon.\nRewari me plot, shop, lease ya sector map — jo chahiye bataiye. Budget bataoge to best option suggest karunga.',300);
-    menu();
-  }
+  if(box.classList.contains('open'))greet();
   if(box.classList.contains('open'))setTimeout(function(){input.focus();},350);
 };
+setTimeout(function(){
+  try{if(sessionStorage.getItem('surenest_greeted'))return;sessionStorage.setItem('surenest_greeted','1');}catch(e){}
+  box.classList.add('open');greet();
+},2500);
 box.querySelector('#sn-close').onclick=function(){box.classList.remove('open');};
 })();
