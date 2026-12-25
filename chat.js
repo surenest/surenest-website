@@ -176,7 +176,7 @@ function handle(text){
 box.querySelector('#sn-form').onsubmit=function(e){e.preventDefault();handle(input.value);};
 function greet(){
   if(log.length)return;
-  bot('Namaste! 🙏 SureNest me aapka swagat hai, dhanyavaad aap aaye.\nMain aapki kya help kar sakta hoon?\n\nPlot, shop, lease ya sector map — jo chahiye bejhijhak bataiye. Sahi rate aur verified kagaz ke saath jawab milega, ye SureNest ka bharosa hai.',300);
+  bot('Namaste! 🙏 SureNest Private Limited me aapka swagat hai. Aane ke liye dhanyavaad.\n\nMain aapki kya help kar sakta hoon?\n\nPlot, shop, lease ya sector map — jo bhi chahiye, bejhijhak bataiye. Har jaankari sahi rate aur verified kagaz ke saath milegi. Yahi SureNest ka bharosa hai.',300);
   menu();
 }
 btn.onclick=function(){
