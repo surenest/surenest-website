@@ -126,6 +126,26 @@ function answer(t){
   if(budget)return recommend(budget);
   return 'Samajh gaya. Sahi jaankari ke liye ek cheez bataiye — aapka budget kitna hai aur kis area me chahiye? Main best option suggest karke report bhej dunga.';
 }
+var BRAIN_CTX='Tum SureNest AI Assistant ho, SureNest Private Limited, Rewari ki real estate advisory. Gorav Veer founder hain. Hamesha customer ki bhasha me jawab do: Hindi, Hinglish ya English, jaise woh likhe. Normal insaan ki tarah baat karo, chhota aur sahi jawab, 3-5 line. Pakki jaankari sirf ye hai: Ansal Town Sector 19 Rewari 358 gaj plot 85000 rupaye per gaj, total approx 3.04 crore. Kosli-Rewari Road 305 gaj commercial plot 75000 per gaj, total approx 2.29 crore. Galaxy Homes-2, Pyramid, Tathastu MQ units, AIIMS Rewari shops available hain, latest rate live confirm hoga, rate invent mat karo. Lease requirement 1 acre on-road Gurugram-Pataudi-Rewari, 10 saal, rent 1 se 1.5 lakh mahina. Sector maps surenest.in/maps.html par 107 maps aur Master Plan download hai. WhatsApp 9802023536. Budget mile to uske hisab se best option suggest karo. Baat aage badhe to naam, mobile, budget, requirement poochho taaki report Gorav ji ko jaye. Kabhi jhootha rate, guarantee ya galat dawa mat karo. Kagaz check ki salah do: sale deed chain, jamabandi, mutation.';
+function brainAsk(userText,fallback){
+  var t=add('SureNest likh raha hai...','bot');t.classList.add('sn-typing');
+  var history=log.slice(-8).join('\n');
+  var prompt=BRAIN_CTX+'\n\nAb tak ki baat:\n'+history+'\n\nCustomer ka naya message: '+userText+'\nAssistant ka jawab:';
+  var done=false;
+  var timer=setTimeout(function(){if(!done){done=true;t.classList.remove('sn-typing');t.textContent=fallback;log[log.length-1]='Assistant: '+fallback;msgs.scrollTop=msgs.scrollHeight;}},14000);
+  fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai')
+    .then(function(r){return r.text();})
+    .then(function(txt){
+      if(done)return;done=true;clearTimeout(timer);
+      txt=(txt||'').trim();
+      if(!txt||/free limit|unlimited replies|error/i.test(txt))txt=fallback;
+      if(txt.length>900)txt=txt.slice(0,900);
+      t.classList.remove('sn-typing');t.textContent=txt;
+      log[log.length-1]='Assistant: '+txt;msgs.scrollTop=msgs.scrollHeight;
+      try{var learned=JSON.parse(localStorage.getItem('surenest_chat_memory')||'[]');learned.push({q:userText,a:txt,at:Date.now()});localStorage.setItem('surenest_chat_memory',JSON.stringify(learned.slice(-50)));}catch(e){}
+    })
+    .catch(function(){if(!done){done=true;clearTimeout(timer);t.classList.remove('sn-typing');t.textContent=fallback;log[log.length-1]='Assistant: '+fallback;}});
+}
 function handle(text){
   text=(text||'').trim();if(!text)return;
   add(text,'user');input.value='';
@@ -149,7 +169,7 @@ function handle(text){
   if(step==='requirement'){lead.requirement=text;finish();return;}
   var s=text.toLowerCase();
   if(/site visit|visit book|details chahiye|report bhej/.test(s)){askLead(text);return;}
-  bot(answer(text));
+  brainAsk(text,answer(text));
   if(/ansal|kosli|galaxy|pyramid|tathastu|aiims|lease|sell|bechna/.test(s))setQuick(['📅 Site visit book karein','💰 Rates batao','🗺️ Sector maps']);
   else menu();
 }
