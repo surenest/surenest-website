@@ -136,9 +136,9 @@ function brainAsk(userText,fallback){
   var history=log.slice(-8).join('\n');
   var prompt=BRAIN_CTX+'\n\nAb tak ki baat:\n'+history+'\n\nCustomer ka naya message: '+userText+'\nAssistant ka jawab:';
   var done=false;
-  var timer=setTimeout(function(){if(!done){done=true;t.classList.remove('sn-typing');t.textContent=fallback;log[log.length-1]='Assistant: '+fallback;msgs.scrollTop=msgs.scrollHeight;}},14000);
-  fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai')
-    .then(function(r){return r.text();})
+  var timer=setTimeout(function(){if(!done){done=true;t.classList.remove('sn-typing');t.textContent=fallback;log[log.length-1]='Assistant: '+fallback;msgs.scrollTop=msgs.scrollHeight;}},30000);
+  fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AQ.Ab8RN6L7yrqhjaTu-dKQyRu2rFYeQEGEBvWvQLbKq6F4IT-RoA',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':'AQ.Ab8RN6L7yrqhjaTu-dKQyRu2rFYeQEGEBvWvQLbKq6F4IT-RoA'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})}).then(function(r){if(!r.ok)throw new Error('gemini');return r.json();}).then(function(j){var txt=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts[0]&&j.candidates[0].content.parts[0].text;if(!txt)throw new Error('gemini');return txt;}).catch(function(){return fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai').then(function(r){return r.text();});})
+    .then(function(txt){return txt;})
     .then(function(txt){
       if(done)return;done=true;clearTimeout(timer);
       txt=(txt||'').trim();
