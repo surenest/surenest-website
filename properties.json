@@ -1,0 +1,14 @@
+{
+  "lastUpdated": "2026-12-26",
+  "phone": "9802023536",
+  "properties": [
+    {"id":"ansal-town-sector-19","name":"Ansal Town, Sector 19","area":"Sector 19, Rewari","type":"Residential plot","sizeGaj":358,"size":"358 Gaj","ratePerGaj":85000,"rate":"Rs 85,000 per Gaj","totalApprox":30430000,"status":"Available - confirm before booking","lastUpdated":"2026-12-26","notes":"Prime residential plot in a developing sector."},
+    {"id":"kosli-rewari-road","name":"Kosli-Rewari Road Commercial Plot","area":"Kosli-Rewari Road, Rewari","type":"Commercial plot","sizeGaj":305,"size":"305 Gaj","ratePerGaj":75000,"rate":"Rs 75,000 per Gaj","totalApprox":22875000,"status":"Available - confirm before booking","lastUpdated":"2026-12-26","notes":"Main-road commercial frontage, suitable for showroom or retail."},
+    {"id":"lease-1-acre","name":"1 Acre Land on Lease","area":"Rewari","type":"Lease land","sizeGaj":4840,"size":"1 acre (4,840 Gaj)","ratePerGaj":null,"rate":"Rs 1,00,000 to 1,50,000 per month","totalApprox":null,"status":"Available - confirm before booking","lastUpdated":"2026-12-26","notes":"Suitable for warehouse, godown or commercial setup."},
+    {"id":"galaxy-homes-2","name":"Galaxy Homes-2","area":"Rewari","type":"Residential","sizeGaj":null,"size":"Sizes on request","ratePerGaj":null,"rate":"Rate confirm karke bataunga","totalApprox":null,"status":"Enquiry open","lastUpdated":"2026-12-26","notes":"Sector and rate to be confirmed by SureNest before quoting."},
+    {"id":"pyramid","name":"Pyramid","area":"Rewari","type":"Residential","sizeGaj":null,"size":"Sizes on request","ratePerGaj":null,"rate":"Rate confirm karke bataunga","totalApprox":null,"status":"Enquiry open","lastUpdated":"2026-12-26","notes":"Rate to be confirmed by SureNest before quoting."},
+    {"id":"tathastu-mq","name":"Tathastu MQ","area":"Rewari","type":"Residential","sizeGaj":null,"size":"Sizes on request","ratePerGaj":null,"rate":"Rate confirm karke bataunga","totalApprox":null,"status":"Enquiry open","lastUpdated":"2026-12-26","notes":"Rate to be confirmed by SureNest before quoting."},
+    {"id":"aiims-shops","name":"Shops near AIIMS Rewari","area":"Near AIIMS, Rewari","type":"Commercial shop","sizeGaj":null,"size":"Sizes on request","ratePerGaj":null,"rate":"Rate on request - confirm karke bataunga","totalApprox":null,"status":"Enquiry open","lastUpdated":"2026-12-26","notes":"Do not quote a rate until SureNest confirms it."},
+    {"id":"reverence-ashadeep-bhiwadi","name":"Reverence Ashadeep, Bhiwadi","area":"Bhiwadi","type":"Residential","sizeGaj":null,"size":"Sizes on request","ratePerGaj":null,"rate":"Rate unconfirmed - confirm karke bataunga","totalApprox":null,"status":"Enquiry open","lastUpdated":"2026-12-26","notes":"Rate is unconfirmed. Do not quote until SureNest confirms it."}
+  ]
+}
