@@ -11,8 +11,10 @@
    "ratePerGaj": null,
    "rate": "Rate on request",
    "totalApprox": null,
-   "status": "Available - confirm before booking",
-   "lastUpdated": "2026-12-26"
+   "status": "Enquiry open - kagaz jaanch ke baad booking",
+   "lastUpdated": "2026-12-27",
+   "promoter": "Ansal Housing Limited",
+   "notes": "Ansal Town residential plotted township, Sector 19, Rewari (Sector 4 ke saamne, Bypass Road). Licensed area 85.251 acre, Licence 184 of 2007. Development works ka part completion certificate record me hai. SureNest ke paas 358 Gaj residential plot ki enquiry hai. Rate on request. Plot ke registry/jamabandi kagaz token se pehle jaanchna zaroori hai."
   },
   {
    "id": "kosli-rewari-road",
@@ -23,33 +25,35 @@
    "ratePerGaj": null,
    "rate": "Rate on request",
    "totalApprox": null,
-   "status": "Available - confirm before booking",
-   "lastUpdated": "2026-12-26"
+   "status": "Enquiry open - kagaz jaanch ke baad booking",
+   "lastUpdated": "2026-12-27",
+   "notes": "305 Gaj commercial plot, Kosli-Rewari Road main road par, Rewari me, 2-side open. Connectivity: Rewari Bypass (NH-11) Apr 2025 se live hai, NH-11 se NH-352 hote hue NH-48 (Delhi-Jaipur) ki taraf route banta hai. Plot se exact distance/drive time site visit par confirm karein. Rate on request. Registry/jamabandi kagaz token se pehle jaanchna zaroori hai."
   },
   {
    "id": "lease-1-acre",
-   "name": "1 Acre Land on Lease",
-   "area": "Rewari",
-   "type": "Lease land",
+   "name": "1 Acre Land on Lease - Requirement",
+   "area": "Gurugram-Pataudi Road, Rewari ki taraf",
+   "type": "Lease requirement",
    "size": "1 acre (4,840 Gaj)",
    "ratePerGaj": null,
    "rate": "Rs 1,00,000 to 1,50,000 per month",
-   "status": "Available - confirm before booking",
-   "lastUpdated": "2026-12-26"
+   "status": "Requirement open - zameen chahiye",
+   "lastUpdated": "2026-12-27",
+   "notes": "SureNest ko lagbhag 1 acre on-road zameen 10 saal lease par chahiye, Gurugram-Pataudi road route par Rewari ki taraf. Budget Rs 1-1.5 lakh per month. CLU aur boundary wall chahiye. Workshop purpose. Zameen dene wale size, exact location aur expected rent WhatsApp par bhejein."
   },
   {
    "id": "sg-city-of-colours-sidhrawali",
    "name": "SG City of Colours, Sidhrawali",
-   "area": "Sidhrawali",
+   "area": "Village Sidhrawali, Manesar, Gurugram (NH-48)",
    "type": "Integrated township",
    "size": "Residential 123-179 sq yd, SCO 35-55 sq yd, ITES 600-3000 sq yd",
    "ratePerGaj": null,
    "rate": "Rate on request",
-   "status": "Rate on request",
+   "status": "Enquiry open",
    "lastUpdated": "2026-12-27",
-   "rera": "RC/REP/HARERA/GGM/961/693/2025/64 dated 27.06.2025",
+   "rera": "RC/REP/HARERA/GGM/874/606/2024/101 dated 07.10.2024, valid till 31.12.2028 (main project City of Colours NH-8)",
    "promoter": "Signature Global (India) Limited",
-   "notes": "135.72 acre township, delivery Dec 2028, 50+ amenities, Club Anandam, 52 acre green. SCO Basement+G+4+Terrace, zero loading, NH-8 access.",
+   "notes": "Signature Global ka integrated township, Village Sidhrawali, NH-48. Main registration 129.66 acre (854 residential + 203 industrial + 1 commercial plots), Extension-1 alag registration GGM/962/694/2025/65 (6.07 acre) - kul marketed lagbhag 135.72 acre. Commercial/SCO component Signatureglobal Spectrum Square ka alag RERA GGM/961/693/2025/64 hai. Residential plots lagbhag 123-179 sq yd, SCO 35-55 sq yd, ITES 600-3000 sq yd (inventory confirm karke). Completion/validity 31 Dec 2028 (RERA record). Club Anandam aur 50+ amenities planned. Disclosure: developer ke hisaab se licensed land par civil suits Gurugram court me pending hain - booking se pehle kagaz jaanch zaroori. Rate on request.",
    "image": "/sg-city-of-colours-township.svg",
    "images": [
     "/sg-city-of-colours-township.svg",
@@ -59,14 +63,16 @@
   {
    "id": "wal-serenia-92-sector-92-gurugram",
    "name": "WAL Serenia 92, Sector 92 Gurugram",
-   "area": "Sector 92, Gurugram",
-   "type": "Wellness Residences",
-   "size": "Sizes on request",
+   "area": "Village Dhorka, Sector 92, Gurugram",
+   "type": "Retirement housing - 3 BHK residences",
+   "size": "3 BHK 1,250 aur 1,350 sq ft (developer material)",
    "ratePerGaj": null,
    "rate": "Rate on request",
-   "status": "Rate on request",
-   "lastUpdated": "2026-12-26",
-   "notes": "IGBC Certified wellness residences with pool, sports courts, yoga, oxygen park, gardens, temple, arcade, medical/OPD, dining, basement parking. RERA not confirmed."
+   "status": "Enquiry open",
+   "lastUpdated": "2026-12-27",
+   "notes": "WAL Serenia 92 (Verde 92) Haryana Retirement Housing Policy ke under retirement housing project hai, Sector 92 Gurugram. Phase 1 registration 4.073 acre, Tower 1+2, 416 residential + 53 commercial units (RERA record). IGBC Green Homes Precertified Platinum (final certification nahi). Clubhouse, pool, yoga, medical/OPD, senior-friendly design planned. Possession date aur current cost sheet developer se confirm karke hi batayi jayegi. Rate on request.",
+   "promoter": "WAL Developments Private Limited",
+   "rera": "RC/REP/HARERA/GGM/938/670/2025/41/SS(1)/1 dated 10.08.2026"
   },
   {
    "id": "ganga-nine-zero-sector-90-gurugram",
@@ -77,23 +83,26 @@
    "ratePerGaj": null,
    "rate": "Pre-launch price Rs 2.5 Cr onwards* (indicative, PLC/GST extra, rate confirm karke)",
    "eoi": "Rs 5 lakh",
-   "status": "Pre-launch - RERA awaited",
+   "status": "Pre-launch EOI - RERA awaited",
    "lastUpdated": "2026-12-27",
    "promoter": "Ganga Realty",
-   "notes": "4.5 acre, 3 towers, 350 homes, 4 apartments per floor, approx 80,000 sq ft clubhouse, 50+ amenities, 75% open green. SPR/84m road, near Dwarka Expressway and NH-48. RERA number not issued yet - RERA awaited, not approved.",
+   "notes": "Ganga Realty ka pre-launch project, Sector 90 Gurugram, CPR/84m road par. Provisional jaankari: 4.5 acre, 3 towers (2 pre-launch), lagbhag 350 homes, 3.5 BHK lagbhag 1,850 sq ft, clubhouse aur amenities planned. RERA number abhi official record me nahi mila - RERA awaited hai, approved nahi. EOI Rs 5 lakh. Indicative pre-launch price Rs 2.5 Cr onwards, PLC/GST extra - final rate RERA/launch par confirm hoga. Booking/EOI se pehle RERA status zaroor confirm karein.",
    "image": "/ganga-nine-zero-sector-90.svg"
   },
   {
    "id": "galaxy-homes-2",
-   "name": "Galaxy Homes-2",
-   "area": "Rewari",
-   "type": "Residential",
-   "size": "Sizes on request",
+   "name": "Galaxy Homes-2, Sector 33 Rewari",
+   "area": "Sector 33, Village Bambar-Sangwari, Rewari",
+   "type": "DDJAY residential plots",
+   "size": "Plot sizes lagbhag 112-179 sq yd (confirm karke)",
    "ratePerGaj": null,
    "rate": "Rate on request",
    "status": "Enquiry open",
    "lastUpdated": "2026-12-27",
-   "image": "/galaxy-homes-2-rewari.svg"
+   "image": "/galaxy-homes-2-rewari.svg",
+   "promoter": "Galaxy Realcon Private Limited",
+   "rera": "HRERA-PKL-RWR-478-2023 (Project ID RERA-PKL-1253-2023)",
+   "notes": "Galaxy Homes-2 Deen Dayal Jan Awas Yojna (DDJAY) affordable residential plotted colony hai, Sector 33, Village Bambar-Sangwari, Rewari. DTCP Licence 56 of 2023 dated 17/03/2023, land 10.6875 acre. RERA registration HRERA-PKL-RWR-478-2023. Completion/possession ka latest kagaz booking se pehle confirm karein. Rate on request."
   },
   {
    "id": "pyramid",
@@ -112,49 +121,70 @@
   },
   {
    "id": "tathastu-mq",
-   "name": "Tathastu MQ",
-   "area": "Rewari",
-   "type": "Residential",
-   "size": "Sizes on request",
+   "name": "Tathastu I & II, Sector 22 Rewari (MQ Units Enquiry)",
+   "area": "Sector 22, Village Mandhaiya Kalan, Rewari",
+   "type": "Affordable group housing - 2 BHK + store",
+   "size": "2 BHK + store, 645.79 sq ft carpet area",
    "ratePerGaj": null,
    "rate": "Rate on request",
-   "status": "Enquiry open",
-   "lastUpdated": "2026-12-26"
+   "status": "Enquiry open - MQ availability confirm karke",
+   "lastUpdated": "2026-12-27",
+   "promoter": "Jai Ganga Castle Private Limited (Tathastu Realty)",
+   "rera": "Tathastu I: HRERA-PKL-RWR-748-2025; Tathastu II: HRERA-PKL-RWR-747-2025",
+   "notes": "Tathastu I aur II Haryana Affordable Housing Policy ke under group housing projects hain, Sector 22, Village Mandhaiya Kalan, Rewari. Dono RERA registered hain (2025). RERA filing me completion March 2030 ke aas-paas hai. Management Quota (MQ) units ki availability aur draw/allotment process confirm karke hi bataya jayega. Rate on request - official draw rate ke hisaab se confirm hoga."
   },
   {
    "id": "aiims-shops",
-   "name": "Shops near AIIMS Rewari",
-   "area": "Near AIIMS, Rewari",
-   "type": "Commercial shop",
-   "size": "Sizes on request",
+   "name": "Commercial Requirement near AIIMS Rewari",
+   "area": "AIIMS Majra area, Rewari",
+   "type": "Commercial shop/plot enquiry",
+   "size": "Requirement ke hisaab se",
    "ratePerGaj": null,
    "rate": "Rate on request",
    "status": "Enquiry open",
-   "lastUpdated": "2026-12-26"
+   "lastUpdated": "2026-12-27",
+   "notes": "AIIMS Rewari Village Majra Mastil Bhalkhi me ban raha hai (203 acre, 750-bed hospital - official jaankari). AIIMS area me shop/commercial plot ki requirement ho to budget, size aur timeline WhatsApp par batayein - sahi option kagaz jaanch ke baad hi dikhaya jayega. Kisi specific shop project ka rate/size bina kagaz confirm kiye nahi bataya jata."
   },
   {
    "id": "reverence-ashadeep-bhiwadi",
    "name": "Reverence Ashadeep, Bhiwadi",
-   "area": "Bhiwadi",
-   "type": "Residential",
-   "size": "Sizes on request",
+   "area": "Sector 14, Alwar Bypass Road, Bhiwadi",
+   "type": "Residential flats enquiry",
+   "size": "2/3 BHK enquiry - sizes confirm karke",
    "ratePerGaj": null,
    "rate": "Rate on request",
-   "status": "Enquiry open",
-   "lastUpdated": "2026-12-26"
+   "status": "Enquiry open - RERA status confirm karke",
+   "lastUpdated": "2026-12-27",
+   "notes": "Reverence Ashadeep, Sector 14, Alwar Bypass Road, Bhiwadi me residential project ki enquiry hai. Official RERA registration number abhi verify nahi hua hai - project ko RERA approved nahi kaha jata. Rate, size aur possession developer ke kagaz/RERA certificate se confirm karke hi bataya jayega. Rate on request."
   },
   {
    "id": "m2k-sector-5-dharuhera",
-   "name": "M2K, Sector 5 Dharuhera",
-   "area": "Sector 5, Dharuhera",
-   "type": "Residential plot",
+   "name": "M2K County, Sector 5 Dharuhera",
+   "area": "Sector 5 & 7A, Dharuhera",
+   "type": "Residential plotted colony",
    "size": "Plot available - size on request",
    "ratePerGaj": null,
    "rate": "Rate on request",
    "status": "Enquiry open",
    "lastUpdated": "2026-12-27",
-   "notes": "Plot available with SureNest in M2K Sector 5 Dharuhera layout (B/C/D/E/H/J blocks, 45m/24m/12m sector roads). Size and rate confirm karke. RERA not confirmed.",
-   "image": "/m2k-county-dharuhera.svg"
+   "notes": "M2K County residential plotted colony hai, Sector 5 & 7A, Dharuhera, NH-48 ke paas. RERA HRERA-PKL-RWR-761-2025 (County-2 ka alag registration HRERA-PKL-RWR-760-2025 hai). SureNest ke paas is layout me plot ki enquiry hai - plot ka exact size, phase aur rate confirm karke bataya jayega. Rate on request. Kagaz jaanch token se pehle zaroori hai.",
+   "image": "/m2k-county-dharuhera.svg",
+   "promoter": "Elite Homes Private Limited (M2K)",
+   "rera": "HRERA-PKL-RWR-761-2025 (M2K County)"
+  },
+  {
+   "id": "vardhman-springdale-sector-3-dharuhera",
+   "name": "Vardhman Springdale, Sector 3 Dharuhera",
+   "area": "Sector 3, Dharuhera",
+   "type": "2/3 BHK flats",
+   "size": "2 BHK 1175-1350 sq ft, 3 BHK 1640-1850 sq ft",
+   "ratePerGaj": null,
+   "rate": "Rate on request",
+   "status": "Enquiry open - kagaz jaanch ke baad",
+   "lastUpdated": "2026-12-27",
+   "promoter": "Vardhman Buildtech Private Limited",
+   "notes": "Vardhman Springdale Sector 3, Dharuhera me 8.1 acre par bana residential project hai. 2 BHK, 2 BHK+Study, 3 BHK aur 3 BHK+Study flats (1175-1850 sq ft). Ready-to-move flats ki enquiry hai. RERA registration number official record me nahi mila - project ko RERA approved nahi kaha jata, kagaz jaanch booking se pehle zaroori hai. Rate sirf poochne par bataya jayega - WhatsApp karein.",
+   "image": "/vardhman-springdale-dharuhera.svg"
   }
  ]
 }
