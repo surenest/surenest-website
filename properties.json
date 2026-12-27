@@ -173,7 +173,12 @@
       "rate": "Rate on request",
       "status": "Enquiry open - RERA status confirm karke",
       "lastUpdated": "2026-12-27",
-      "notes": "Reverence Ashadeep, Sector 14, Alwar Bypass Road, Bhiwadi me residential project ki enquiry hai. Official RERA registration number abhi verify nahi hua hai - project ko RERA approved nahi kaha jata. Rate, size aur possession developer ke kagaz/RERA certificate se confirm karke hi bataya jayega. Rate on request."
+      "notes": "Reverence Ashadeep, Sector 14, Alwar Bypass Road, Bhiwadi me residential project ki enquiry hai. Developer Ashadeep Group bataya jata hai, 2/3 BHK flats ki jaankari project material me hai - exact size confirm karke bataya jayega. Official Rajasthan RERA registration number abhi verify nahi hua hai, project sites par RERA approval under process likha hai - isliye project ko RERA approved nahi kaha jata. Rate aur possession developer ke kagaz/RERA certificate se confirm karke hi bataya jayega. Rate on request.",
+      "image": "/reverence-ashadeep-bhiwadi.svg",
+      "images": [
+        "/reverence-ashadeep-bhiwadi.svg",
+        "/reverence-ashadeep-bhiwadi-poster.svg"
+      ]
     },
     {
       "id": "m2k-sector-5-dharuhera",
