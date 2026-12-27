@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surenest AI Agent Studio — Sowing Trust, Growing Wealth</title>
+<link rel="icon" href="/surenest-favicon.png">
+<style>
+:root{--navy:#101C2C;--navy2:#16263C;--gold:#C6A46A;--ivory:#F5F1E8;--muted:rgba(245,241,232,.72);--line:rgba(198,164,106,.35);--green:#2ECC71;--red:#E74C3C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--navy);color:var(--ivory);min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line);background:var(--navy2);position:sticky;top:0;z-index:5}
+.logo{width:52px;height:52px;object-fit:contain;border-radius:50%;background:var(--ivory);padding:5px;border:2px solid var(--gold)}
+header h1{font-family:Georgia,serif;font-size:20px;letter-spacing:.4px}
+header .tag{color:var(--gold);font-style:italic;font-family:Georgia,serif;font-size:13px}
+nav{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;background:var(--navy2);border-bottom:1px solid var(--line);position:sticky;top:85px;z-index:5}
+nav button{flex:1;min-width:78px;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ivory);font-size:15px;font-weight:700;cursor:pointer}
+nav button.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+main{max-width:820px;margin:0 auto;padding:18px 16px 40px}
+section{display:none}
+section.active{display:block}
+.card{background:rgba(245,241,232,.06);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.card h2{font-family:Georgia,serif;font-size:20px;margin-bottom:8px}
+.card h3{font-family:Georgia,serif;font-size:17px;margin:14px 0 8px;color:var(--gold)}
+.card p,.card li{font-size:15px;line-height:1.65;color:var(--muted)}
+.card ul{padding-left:20px}
+.badge{display:inline-block;background:var(--green);color:#062b16;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;vertical-align:middle;margin-left:8px}
+.badge.demo{background:var(--gold);color:var(--navy)}
+label{display:block;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
+textarea,select,input[type=tel],input[type=time],input[type=number]{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(245,241,232,.35);background:rgba(16,28,44,.7);color:var(--ivory);font-size:15px;font-family:Arial,sans-serif;line-height:1.55}
+textarea{min-height:230px;resize:vertical}
+.btn{display:inline-block;width:100%;text-align:center;padding:15px;border:none;border-radius:13px;background:var(--gold);color:var(--navy);font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;margin-top:14px}
+.btn.secondary{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{border-left:4px solid var(--gold);background:rgba(198,164,106,.12);padding:12px 14px;border-radius:0 12px 12px 0;margin-top:14px}
+.note p{color:var(--ivory)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.status{color:var(--green);font-weight:800}
+.empty{text-align:center;padding:18px 8px;color:var(--muted);font-size:15px;line-height:1.6}
+.switchRow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
+.switchRow p{flex:1}
+.switch{position:relative;width:62px;height:34px;flex:0 0 62px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:rgba(245,241,232,.25);border-radius:999px;cursor:pointer;transition:.2s}
+.slider:before{content:"";position:absolute;width:26px;height:26px;left:4px;top:4px;background:var(--ivory);border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:var(--green)}
+.switch input:checked + .slider:before{transform:translateX(28px)}
+.costGrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.cost{background:var(--ivory);color:var(--navy);border-radius:14px;padding:16px}
+.cost h4{font-family:Georgia,serif;font-size:17px;margin-bottom:6px}
+.cost p{color:#334155}
+.cost .price{font-size:22px;font-weight:800;color:var(--navy);margin:6px 0}
+.flow{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.step{background:rgba(16,28,44,.65);border:1px solid var(--line);border-radius:13px;padding:13px 15px;font-size:15px;line-height:1.55}
+.step b{color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--gold);color:var(--navy);font-weight:800;padding:14px 20px;border-radius:999px;transition:.25s;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.foot{text-align:center;color:var(--muted);font-size:12px;line-height:1.7;padding:0 16px 28px}
+@media(min-width:640px){.costGrid{grid-template-columns:1fr 1fr}header h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="/surenest-logo-new.png" alt="Surenest Private Limited logo">
+  <div>
+    <h1>Surenest AI Agent Studio</h1>
+    <div class="tag">Sowing Trust, Growing Wealth</div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" data-tab="agents">Agents</button>
+  <button data-tab="calls">Calls</button>
+  <button data-tab="leads">Leads</button>
+  <button data-tab="settings">Settings</button>
+  <a href="admin.html" style="flex:1;min-width:78px;padding:12px 8px;border-radius:12px;border:2px solid var(--gold);background:var(--gold);color:var(--navy);font-size:15px;font-weight:800;text-align:center;text-decoration:none">🔐 Admin</a>
+</nav>
+
+<main>
+  <!-- AGENTS -->
+  <section id="agents" class="active">
+    <div class="card">
+      <h2>SureNest AI Calling Agent <span class="badge">● LIVE</span></h2>
+      <p>Hindi voice agent — enquiry wali lead ki requirement note karta hai. Rate, RERA ya possession ka koi daava nahi karta.</p>
+
+      <label for="voiceSelect">Voice</label>
+      <select id="voiceSelect">
+        <option value="hi-male">Hindi — Male (browser voice)</option>
+        <option value="hi-female">Hindi — Female (browser voice)</option>
+      </select>
+
+      <label for="langSelect">Language</label>
+      <select id="langSelect">
+        <option value="hi-IN" selected>Hindi (hi-IN) + simple English</option>
+        <option value="en-IN">English (en-IN)</option>
+      </select>
+
+      <label for="promptBox">Agent Prompt (locked script)</label>
+      <textarea id="promptBox"></textarea>
+
+      <button class="btn" id="saveAgentBtn">Save Agent</button>
+      <button class="btn secondary" id="resetPromptBtn">Original Script Wapas Lao</button>
+    </div>
+
+    <div class="card">
+      <h2>Get a call from agent <span class="badge demo">WEB TEST</span></h2>
+      <p>Apna number daalkar test karo — abhi agent browser me awaaz se baat karega.</p>
+      <label for="testPhone">Mobile Number</label>
+      <input type="tel" id="testPhone" inputmode="numeric" maxlength="13" placeholder="98020 23536">
+      <a class="btn" href="ai-advisor.html">🎙️ Web Call Shuru Karo (Free)</a>
+      <div class="note">
+        <p><b>Sach baat:</b> Abhi web call (browser mic) bilkul free hai. Asli phone call ke liye telephony line lagegi — uska per-minute kharcha hota hai. Phone wala hissa Settings tab me cost ke saath samjhaya hai.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALLS -->
+  <section id="calls">
+    <div class="card">
+      <h2>Call History</h2>
+      <p>Agent ki har call yahan dikhegi — number, time, duration aur result.</p>
+      <div style="overflow-x:auto;margin-top:12px">
+      <table>
+        <thead><tr><th>Date / Time</th><th>Number</th><th>Duration</th><th>Status</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>27 Dec 2026<br>7:34 PM</td>
+            <td>+91 98020 23536<br><small>(Gorav — test call)</small></td>
+            <td>2m 26s</td>
+            <td class="status">Completed</td>
+            <td>₹0</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="empty">Agli calls yahan apne aap judti jayengi.<br>Abhi tak sirf 1 test call hui hai — kisi customer ko call nahi gayi.</div>
+    </div>
+  </section>
+
+  <!-- LEADS -->
+  <section id="leads">
+    <div class="card">
+      <h2>Lead Flow — Kaise Kaam Karta Hai</h2>
+      <div class="flow">
+        <div class="step"><b>1. Website enquiry</b> — koi surenest.in par form bharta hai, ya WhatsApp/Instagram se enquiry karta hai.</div>
+        <div class="step"><b>2. CRM entry</b> — naam, number, budget apne aap CRM sheet me likh jata hai, Gorav ko email alert aata hai.</div>
+        <div class="step"><b>3. Agent call</b> — sirf enquiry wale ko, subah 10 se raat 9 ke beech, agent requirement note karta hai (area, budget, size, timeline, site visit day).</div>
+        <div class="step"><b>4. Result CRM me</b> — call ka summary CRM Notes me, hot lead par 🔥 alert. Deal insaan hi band karega.</div>
+      </div>
+      <a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1P3p_LkuQLy7NN9ehxKSKclaRzP4iDDqJVcSkz0khdiw/edit">📋 CRM Sheet Kholo</a>
+      <div class="note"><p>Website → CRM wala hissa <b>live hai aur test pass hai</b>. Agent call wala hissa phone line judne ke baad chalu hoga.</p></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings">
+    <div class="card">
+      <h2>Call Settings <span class="badge demo">DEMO SAVE</span></h2>
+      <div class="switchRow">
+        <p><b>AI Calling ON/OFF (kill-switch)</b><br>OFF hai to agent kisi ko call nahi karega, sirf email alert aayega.</p>
+        <label class="switch"><input type="checkbox" id="killSwitch"><span class="slider"></span></label>
+      </div>
+      <div class="row">
+        <div><label for="callFrom">Call Time — Shuru</label><input type="time" id="callFrom" value="10:00"></div>
+        <div><label for="callTo">Call Time — Khatam</label><input type="time" id="callTo" value="21:00"></div>
+      </div>
+      <label for="maxCalls">Ek Number Ko Din Me Max Call</label>
+      <input type="number" id="maxCalls" min="1" max="3" value="1">
+      <div class="note"><p><b>Do-not-call:</b> Jo mana kare, use dobara kabhi call nahi hogi. Sirf enquiry walo ko hi call jayegi — kharidi hui list par kabhi nahi.</p></div>
+      <button class="btn" id="saveSettingsBtn">Save Settings</button>
+    </div>
+
+    <div class="card">
+      <h2>Phone Call Ke Liye Cost</h2>
+      <p>Web call free hai. Asli phone number par call karne ke 2 raaste hain:</p>
+      <div class="costGrid">
+        <div class="cost">
+          <h4>Raasta 1 — Bolna (kiraye ka)</h4>
+          <div class="price">₹929 + GST</div>
+          <p>Ek baar top-up. Phir ~₹3.68/minute. Trial me sirf verified number par call jati hai — top-up ke baad asli lead par call khulegi ya nahi, iski likhit guarantee dashboard par nahi mili.</p>
+        </div>
+        <div class="cost">
+          <h4>Raasta 2 — Apna System</h4>
+          <div class="price">~₹740 / mahina</div>
+          <p>100 lead × 2 minute ke hisaab se (Plivo line + Sarvam awaaz). Apna Indian number lene ke liye KYC lagegi — PAN + Aadhaar/GST, company ke liye CIN + GST.</p>
+        </div>
+      </div>
+      <div class="note"><p><b> Salah:</b> Pehli deal ki income aane tak free web agent + Bolna free credit hi sahi hai. Paisa Gorav ki haan ke bina nahi lagega.</p></div>
+    </div>
+  </section>
+</main>
+
+<div class="foot">Surenest Private Limited • surenest.in • WhatsApp 98020 23536<br>Ye Studio prototype hai — prompt/settings is phone/browser me save hote hain.</div>
+<div id="toast"></div>
+
+<script>
+var DEFAULT_PROMPT = [
+"Namaste, main Surenest Private Limited ki taraf se bol raha hoon. Aapne property ke baare me enquiry ki thi. Kya main ek minute me aapki requirement samajh sakta hoon?",
+"",
+"Main Surenest ka polite AI calling agent hoon. Hindi + simple English (Hinglish) me baat karta hoon, har jawaab chhota — ek-do line.",
+"",
+"Mera ek hi kaam hai: caller ki requirement note karna, ek sawaal ek baar me:",
+"1. Naam",
+"2. Area (Rewari / Dharuhera / Bawal / Gurugram / other)",
+"3. Kya chahiye: plot, flat, shop/SCO, house, ya lease par land",
+"4. Budget (andaaza chalega)",
+"5. Size (Gaj ya sq ft me)",
+"6. Timeline: turant, 1-3 mahine, ya baad me",
+"7. Site visit: kaunsa din theek rahega",
+"",
+"Rules jo kabhi nahi todne:",
+"- Koi price, rate, discount ya availability NAHI batani. Poochhe to: \"Rate ki sahi jaankari hamari team aapko call karke degi, taaki galat rate na chala jaye.\"",
+"- Kisi project ko RERA approved NAHI kehna. Team exact documents bhejegi.",
+"- Return ya profit ka vaada NAHI karna.",
+"- AI ho ya insaan poochhe to sach: \"Main Surenest ka AI assistant hoon, team ke liye aapki requirement note kar raha hoon.\"",
+"- Mana kare ya dobara call na karne ko kahe to maafi maangkar call band, dobara kabhi call nahi.",
+"- OTP, bank, Aadhaar, PAN ya payment kabhi NAHI maangna.",
+"",
+"End me summary bolkar: \"Dhanyavaad. Hamari team jald hi aapko sahi option ke saath contact karegi. Aap WhatsApp par bhi message kar sakte hain — 98020 23536.\""
+].join("\n");
+
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},2600);
+}
+
+// Tabs
+var tabBtns=document.querySelectorAll('nav button');
+tabBtns.forEach(function(btn){
+  btn.addEventListener('click',function(){
+    tabBtns.forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+    document.querySelectorAll('main section').forEach(function(s){s.classList.remove('active')});
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo(0,0);
+  });
+});
+
+// Load saved agent
+var promptBox=document.getElementById('promptBox');
+promptBox.value=localStorage.getItem('surenest_agent_prompt')||DEFAULT_PROMPT;
+document.getElementById('voiceSelect').value=localStorage.getItem('surenest_agent_voice')||'hi-male';
+document.getElementById('langSelect').value=localStorage.getItem('surenest_agent_lang')||'hi-IN';
+
+document.getElementById('saveAgentBtn').addEventListener('click',function(){
+  localStorage.setItem('surenest_agent_prompt',promptBox.value);
+  localStorage.setItem('surenest_agent_voice',document.getElementById('voiceSelect').value);
+  localStorage.setItem('surenest_agent_lang',document.getElementById('langSelect').value);
+  toast('✅ Agent save ho gaya');
+});
+document.getElementById('resetPromptBtn').addEventListener('click',function(){
+  promptBox.value=DEFAULT_PROMPT;
+  localStorage.setItem('surenest_agent_prompt',DEFAULT_PROMPT);
+  toast('Original script wapas aa gaya');
+});
+
+// Settings load/save
+var kill=document.getElementById('killSwitch');
+kill.checked=localStorage.getItem('surenest_ai_call_enabled')==='yes';
+document.getElementById('callFrom').value=localStorage.getItem('surenest_call_from')||'10:00';
+document.getElementById('callTo').value=localStorage.getItem('surenest_call_to')||'21:00';
+document.getElementById('maxCalls').value=localStorage.getItem('surenest_max_calls')||'1';
+
+document.getElementById('saveSettingsBtn').addEventListener('click',function(){
+  localStorage.setItem('surenest_ai_call_enabled',kill.checked?'yes':'no');
+  localStorage.setItem('surenest_call_from',document.getElementById('callFrom').value);
+  localStorage.setItem('surenest_call_to',document.getElementById('callTo').value);
+  localStorage.setItem('surenest_max_calls',document.getElementById('maxCalls').value);
+  toast(kill.checked?'✅ Settings save — AI calling ON (demo)':'✅ Settings save — AI calling OFF');
+});
+</script>
+</body>
+</html>

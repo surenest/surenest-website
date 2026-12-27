@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surenest AI Advisor — Sowing Trust, Growing Wealth</title>
+<link rel="icon" href="/surenest-favicon.png">
+<style>
+:root{--navy:#101C2C;--gold:#C6A46A;--ivory:#F5F1E8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--navy);color:var(--ivory);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px 32px}
+.logo{width:110px;height:110px;object-fit:contain;border-radius:50%;background:var(--ivory);padding:8px;border:2px solid var(--gold)}
+h1{font-size:26px;margin-top:14px;letter-spacing:.5px;text-align:center}
+.tag{color:var(--gold);font-style:italic;margin-top:4px;font-size:15px}
+.sub{font-family:Arial,sans-serif;font-size:13px;opacity:.85;margin-top:8px;text-align:center;max-width:420px;line-height:1.5}
+#chat{width:100%;max-width:520px;margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.msg{font-family:Arial,sans-serif;font-size:15px;line-height:1.55;padding:12px 14px;border-radius:14px;max-width:88%}
+.bot{background:rgba(245,241,232,.08);border:1px solid rgba(198,164,106,.45);align-self:flex-start;border-bottom-left-radius:4px}
+.user{background:var(--gold);color:var(--navy);align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
+.controls{width:100%;max-width:520px;margin-top:18px;display:flex;gap:10px}
+#micBtn{flex:0 0 64px;height:56px;border-radius:16px;border:2px solid var(--gold);background:transparent;color:var(--gold);font-size:24px;cursor:pointer}
+#micBtn.listening{background:var(--gold);color:var(--navy);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+#textInput{flex:1;height:56px;border-radius:16px;border:1px solid rgba(245,241,232,.35);background:rgba(245,241,232,.06);color:var(--ivory);padding:0 14px;font-size:16px;font-family:Arial,sans-serif}
+#sendBtn{flex:0 0 76px;height:56px;border-radius:16px;border:none;background:var(--gold);color:var(--navy);font-weight:700;font-size:15px;cursor:pointer;font-family:Arial,sans-serif}
+#status{font-family:Arial,sans-serif;font-size:13px;color:var(--gold);margin-top:10px;min-height:18px;text-align:center}
+#summaryBox{display:none;width:100%;max-width:520px;margin-top:18px;background:var(--ivory);color:var(--navy);border-radius:16px;padding:18px;font-family:Arial,sans-serif}
+#summaryBox h2{font-family:Georgia,serif;font-size:19px;margin-bottom:10px}
+#summaryBox p{font-size:15px;line-height:1.7}
+#waBtn{display:block;text-align:center;margin-top:14px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;font-size:16px}
+.foot{margin-top:26px;font-family:Arial,sans-serif;font-size:12px;opacity:.7;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<img class="logo" src="/surenest-logo-new.png" alt="Surenest Private Limited logo">
+<h1>Surenest AI Advisor</h1>
+<div class="tag">Sowing Trust, Growing Wealth</div>
+<p class="sub">Namaste! Main Surenest ka AI advisor hoon. Mic dabakar bolo, ya neeche type karo. Main aapki requirement note karunga — rate aur availability hamari team confirm karegi.</p>
+
+<div id="chat"></div>
+<div id="status"></div>
+
+<div class="controls">
+  <button id="micBtn" title="Bolkar jawab do">🎤</button>
+  <input id="textInput" type="text" placeholder="Yahan type karo..." autocomplete="off">
+  <button id="sendBtn">Bhejo</button>
+</div>
+
+<div id="summaryBox">
+  <h2>Aapki Requirement</h2>
+  <p id="summaryText"></p>
+  <a id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp Par Bhejo — 98020 23536</a>
+</div>
+
+<div class="foot">Surenest Private Limited • Rewari | Dharuhera | Gurugram<br>Ye AI sirf requirement note karta hai. Rate, RERA aur availability team likhit me confirm karegi.</div>
+
+<script>
+var LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycby3tXrctRucsr-kR3Q21rmG9h7dMayRI-ir8Jm1gNqrqrlj4mOfymG4JT7WaqQahnVTEQ/exec";
+var LEAD_TOKEN = "Ih7GQXDTXwW7BNjp5OwgqKFizQnR8H9t";
+
+var steps = [
+  {key:"name",     q:"Namaste! Main Surenest ka AI advisor hoon. Pehle aapka naam bata dijiye."},
+  {key:"area",     q:"Dhanyavaad {name} ji. Aap kis area me property dekh rahe hain? Rewari, Dharuhera, Gurugram, ya koi aur?"},
+  {key:"buyrent",  q:"Aap khareedna chahte hain ya rent / lease par lena chahte hain?"},
+  {key:"type",     q:"Kis type ki property chahiye — plot, flat, shop, ya commercial?"},
+  {key:"budget",   q:"Aapka budget lagbhag kitna hai?"},
+  {key:"size",     q:"Size kitna chahiye? Jaise gaj ya square feet me bata dijiye."},
+  {key:"timeline", q:"Kab tak lene ka plan hai — turant, 1-3 mahine, ya baad me?"},
+  {key:"phone",    q:"Aakhir me aapka mobile number bata dijiye, taaki hamari team aapko call karke sahi jaankari de sake."}
+];
+var answers = {}, stepIdx = 0, done = false;
+var chat = document.getElementById('chat');
+var statusEl = document.getElementById('status');
+var input = document.getElementById('textInput');
+
+function addMsg(text, who){
+  var d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.textContent = text;
+  chat.appendChild(d);
+  d.scrollIntoView({behavior:'smooth', block:'end'});
+}
+function speak(text){
+  try{
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'hi-IN'; u.rate = 0.95;
+    var voices = speechSynthesis.getVoices();
+    for(var i=0;i<voices.length;i++){ if(voices[i].lang && voices[i].lang.indexOf('hi')===0){ u.voice = voices[i]; break; } }
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function ask(){
+  var q = steps[stepIdx].q.replace('{name}', answers.name || '');
+  addMsg(q, 'bot');
+  speak(q);
+}
+function isRateQuestion(t){
+  t = t.toLowerCase();
+  return /(rate|price|daam|kimat|rera|possession|discount|available|availability)/.test(t);
+}
+function handleAnswer(text){
+  text = (text||'').trim();
+  if(!text || done) return;
+  addMsg(text, 'user');
+  if(isRateQuestion(text)){
+    var r = "Rate, RERA aur availability ki sahi jaankari hamari team likhit me confirm karegi. Main sirf aapki requirement note karta hoon.";
+    addMsg(r,'bot'); speak(r);
+    setTimeout(ask, 600);
+    return;
+  }
+  if(/(ai ho|robot|machine|insaan ho|human)/i.test(text)){
+    var r2 = "Ji haan, main Surenest ka AI advisor hoon. Requirement note karke team ko bhej deta hoon, baat team hi karegi.";
+    addMsg(r2,'bot'); speak(r2);
+    setTimeout(ask, 600);
+    return;
+  }
+  answers[steps[stepIdx].key] = text;
+  stepIdx++;
+  if(stepIdx < steps.length){ setTimeout(ask, 400); }
+  else { finish(); }
+}
+function finish(){
+  done = true;
+  var summary =
+    "Naam: " + (answers.name||'-') + "\n" +
+    "Area: " + (answers.area||'-') + "\n" +
+    "Buy/Rent: " + (answers.buyrent||'-') + "\n" +
+    "Type: " + (answers.type||'-') + "\n" +
+    "Budget: " + (answers.budget||'-') + "\n" +
+    "Size: " + (answers.size||'-') + "\n" +
+    "Timeline: " + (answers.timeline||'-') + "\n" +
+    "Mobile: " + (answers.phone||'-');
+  var thanks = "Dhanyavaad " + (answers.name||'') + " ji! Aapki requirement note ho gayi hai. Hamari team jald hi aapko call karegi.";
+  addMsg(thanks,'bot'); speak(thanks);
+  document.getElementById('summaryText').innerText = summary;
+  document.getElementById('summaryBox').style.display = 'block';
+  var waText = "Namaste, meri property requirement:\n" + summary;
+  document.getElementById('waBtn').href = "https://wa.me/919802023536?text=" + encodeURIComponent(waText);
+  // Lead CRM me bhejo (peeche se, WhatsApp flow alag hai)
+  try{
+    fetch(LEAD_ENDPOINT, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'text/plain'},
+      body: JSON.stringify({
+        token: LEAD_TOKEN,
+        name: answers.name||'', phone: answers.phone||'',
+        interest: (answers.buyrent||'') + ' ' + (answers.type||''),
+        area: answers.area||'', budget: answers.budget||'',
+        size: answers.size||'', timeline: answers.timeline||'',
+        message: summary, source: 'AI Agent Web'
+      })
+    });
+  }catch(e){}
+}
+
+document.getElementById('sendBtn').addEventListener('click', function(){
+  handleAnswer(input.value); input.value='';
+});
+input.addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ handleAnswer(input.value); input.value=''; }
+});
+
+// Mic — Web Speech API (Chrome/Android best; iPhone Safari limited, type fallback hai)
+var micBtn = document.getElementById('micBtn');
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(SR){
+  var rec = new SR();
+  rec.lang = 'hi-IN'; rec.interimResults = false; rec.maxAlternatives = 1;
+  rec.onresult = function(e){ handleAnswer(e.results[0][0].transcript); };
+  rec.onend = function(){ micBtn.classList.remove('listening'); statusEl.textContent=''; };
+  rec.onerror = function(){ micBtn.classList.remove('listening'); statusEl.textContent='Mic nahi chala — type karke jawab do.'; };
+  micBtn.addEventListener('click', function(){
+    try{ speechSynthesis.cancel(); rec.start(); micBtn.classList.add('listening'); statusEl.textContent='Sun raha hoon... bolo'; }
+    catch(e){ statusEl.textContent='Mic busy hai — type karke jawab do.'; }
+  });
+} else {
+  micBtn.addEventListener('click', function(){
+    statusEl.textContent='Is phone/browser me mic support nahi hai — neeche type karke jawab do, waisa hi chalega.';
+    input.focus();
+  });
+}
+if(window.speechSynthesis){ speechSynthesis.getVoices(); }
+ask();
+</script>
+</body>
+</html>
