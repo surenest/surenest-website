@@ -46,10 +46,15 @@
    "ratePerGaj": null,
    "rate": "Rate on request",
    "status": "Rate on request",
-   "lastUpdated": "2026-12-26",
+   "lastUpdated": "2026-12-27",
    "rera": "RC/REP/HARERA/GGM/961/693/2025/64 dated 27.06.2025",
    "promoter": "Signature Global (India) Limited",
-   "notes": "135.72 acre township, delivery Dec 2028, 50+ amenities, Club Anandam, 52 acre green. SCO Basement+G+4+Terrace, zero loading, NH-8 access."
+   "notes": "135.72 acre township, delivery Dec 2028, 50+ amenities, Club Anandam, 52 acre green. SCO Basement+G+4+Terrace, zero loading, NH-8 access.",
+   "image": "/sg-city-of-colours-township.svg",
+   "images": [
+    "/sg-city-of-colours-township.svg",
+    "/sg-city-of-colours-logo.svg"
+   ]
   },
   {
    "id": "wal-serenia-92-sector-92-gurugram",
