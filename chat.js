@@ -1,4 +1,4 @@
-/* SureNest Assistant v7 - Veer avatar - slide-in chat panel, tap options, data collect only. No rates, no listings. */
+/* SureNest Assistant v8 - Veer avatar - slide-in chat panel, tap options, data collect only. No rates, no listings. */
 (function(){
 'use strict';
 var WA='919802023536';
@@ -60,23 +60,23 @@ function meSay(text){
  body.appendChild(row);scrollDown();
 }
 var OPTIONS=[
- {id:'visit',icon:'&#128197;',label:'Site Visit Book Karna Hai'},
- {id:'callback',icon:'&#128222;',label:'Call Back Chahiye'},
- {id:'property',icon:'&#127968;',label:'Property Ki Jaankari Chahiye'},
- {id:'location',icon:'&#128205;',label:'Location / Directions'},
- {id:'rate',icon:'&#8377;',label:'Rate Jaanna Hai'}
+ {id:'pricing',icon:'&#8377;',label:'Pricing & Plans'},
+ {id:'directions',icon:'&#128205;',label:'Get Directions'},
+ {id:'visit',icon:'&#128197;',label:'Book Site Visit'},
+ {id:'presentation',icon:'&#128187;',label:'Online Presentation'},
+ {id:'callback',icon:'&#128222;',label:'Get a call back'}
 ];
 var FLOWS={
- visit:{title:'Site Visit Book Karna Hai',intro:'Bilkul sir, site visit ke liye kuch detail bata dijiye. Hamari team samaya pakka karke aapko batayegi.',steps:[
+ visit:{title:'Book Site Visit',intro:'Bilkul sir, site visit ke liye kuch detail bata dijiye. Hamari team samaya pakka karke aapko batayegi.',steps:[
   {key:'name',q:'Pehle aapka naam bata dijiye.',type:'name'},
   {key:'mobile',q:'Aapka mobile number bata dijiye, team isi par contact karegi.',type:'mobile'},
   {key:'area',q:'Kaunsi property ya area dekhna hai? Jaise Sector 19 Rewari, Dharuhera, Gurugram.'},
   {key:'when',q:'Pasandida din aur samaya bata dijiye.',chips:['Aaj','Kal','Is Weekend','Agle hafte']}]},
- callback:{title:'Call Back Chahiye',intro:'Bilkul sir, hamari team aapko call karegi. Bas ye detail bata dijiye.',steps:[
+ callback:{title:'Get a call back',intro:'Bilkul sir, hamari team aapko call karegi. Bas ye detail bata dijiye.',steps:[
   {key:'name',q:'Aapka naam bata dijiye.',type:'name'},
   {key:'mobile',q:'Kis number par call karein? Apna mobile number bata dijiye.',type:'mobile'},
   {key:'when',q:'Call ke liye sahi samaya kaunsa rahega?',chips:['Abhi','1 ghante mein','Shaam ko','Kal subah']}]},
- property:{title:'Property Ki Jaankari Chahiye',intro:'Bilkul sir, aap apni requirement bata dijiye. Hamari team sahi jaankari ke saath aapse contact karegi.',steps:[
+ pricing:{title:'Pricing & Plans',intro:'Sir, rate aur plan ki pakki jaankari hamari team confirm karke batayegi. Pehle aap apni requirement bata dijiye.',steps:[
   {key:'type',q:'Aapko kya chahiye?',chips:['Plot','Flat','Commercial','Lease']},
   {key:'budget',q:'Aapka budget range kya hai?',chips:['50 lakh tak','50 lakh - 1 crore','1 - 2 crore','2 crore se upar']},
   {key:'area',q:'Kaunse area ya sector mein chahiye? Jaise Rewari Sector 19, Dharuhera, Gurugram.'},
@@ -84,17 +84,15 @@ var FLOWS={
   {key:'timeline',q:'Kab lena hai?',chips:['Turant lena hai','1-3 mahine mein','Abhi jaankari le raha hoon']},
   {key:'name',q:'Aapka naam bata dijiye.',type:'name'},
   {key:'mobile',q:'Aapka mobile number bata dijiye, team isi par contact karegi.',type:'mobile'}]},
- location:{title:'Location / Directions',intro:'Bilkul sir, location hamari team aapko bhej degi. Bas ye bata dijiye.',steps:[
+ directions:{title:'Get Directions',intro:'Bilkul sir, location hamari team aapko bhej degi. Bas ye bata dijiye.',steps:[
   {key:'area',q:'Kaunsi property ya area ka location chahiye?'},
   {key:'name',q:'Aapka naam bata dijiye.',type:'name'},
   {key:'mobile',q:'Aapka mobile number bata dijiye, location isi par bhejenge.',type:'mobile'}]},
- rate:{title:'Rate Jaanna Hai',intro:'Sir, rate ki pakki jaankari hamari team confirm karke batayegi. Pehle aap apni requirement bata dijiye.',steps:[
-  {key:'type',q:'Aapko kya chahiye?',chips:['Plot','Flat','Commercial','Lease']},
-  {key:'budget',q:'Aapka budget range kya hai?',chips:['50 lakh tak','50 lakh - 1 crore','1 - 2 crore','2 crore se upar']},
-  {key:'area',q:'Kaunse area ya sector mein chahiye?'},
-  {key:'size',q:'Size kitna chahiye? Jaise 200 gaj, 2 BHK, 3 BHK.'},
+ presentation:{title:'Online Presentation',intro:'Bilkul sir, hamari team online presentation mein property ki jaankari dikhayegi. Bas ye detail bata dijiye.',steps:[
   {key:'name',q:'Aapka naam bata dijiye.',type:'name'},
-  {key:'mobile',q:'Aapka mobile number bata dijiye, team rate confirm karke isi par batayegi.',type:'mobile'}]}
+  {key:'mobile',q:'Aapka mobile number bata dijiye, presentation ka samaya isi par bhejenge.',type:'mobile'},
+  {key:'area',q:'Kaunsi property ya area ki presentation dekhna hai? Jaise Sector 19 Rewari, Dharuhera, Gurugram.'},
+  {key:'when',q:'Online presentation ke liye sahi samaya kaunsa rahega?',chips:['Aaj','Kal','Is Weekend','Agle hafte']}]}
 };
 var LABELS={name:'Naam',mobile:'Mobile',area:'Area / Property',when:'Pasandida samaya',type:'Kya chahiye',budget:'Budget range',size:'Size',timeline:'Kab lena hai'};
 var state=null;
@@ -110,7 +108,7 @@ function showOptions(){
 }
 function start(){
  state=null;body.innerHTML='';
- botSay('Namaste! Main Veer, SureNest se.\nDo you need help? Aapko kis cheez mein madad chahiye, neeche tap karke chunein.');
+ botSay('Do you need help?\nNamaste! Main Veer, SureNest se. Neeche tap karke chunein, main ek-ek karke detail le leta hoon.');
  setTimeout(showOptions,250);
  input.placeholder='Yahan likhein...';
 }
