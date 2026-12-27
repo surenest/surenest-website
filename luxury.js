@@ -19,6 +19,7 @@ document.querySelectorAll('form.enquiry-form').forEach(function(f){
   if(loc)lines.push('Pasandeeda area: '+loc);
   if(budget)lines.push('Budget: '+budget);
   if(msg)lines.push('Message: '+msg);
+  try{fetch('https://script.google.com/macros/s/AKfycby3tXrctRucsr-kR3Q21rmG9h7dMayRI-ir8Jm1gNqrqrlj4mOfymG4JT7WaqQahnVTEQ/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:'Ih7GQXDTXwW7BNjp5OwgqKFizQnR8H9t',name:name,phone:mobile,source:'Website',interest:req,area:loc,budget:budget,message:msg,consent:'website form',website:''})}).catch(function(){});}catch(err){}
   note.textContent='WhatsApp khul raha hai. Wahan Send dabane par hi enquiry SureNest tak jayegi.';
   window.open('https://wa.me/919802023536?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
  });
