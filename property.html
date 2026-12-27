@@ -14,7 +14,7 @@ fetch('/properties.json').then(function(r){return r.json();}).then(function(d){
  if(p.notes)rows.push(['Detail',p.notes]);
  rows.push(['Kagaz jaanch','Token dene se pehle registry, jamabandi aur approval ke kagaz jaanchna zaroori hai. Jo jaankari pakki nahi, wo hum pakki kehkar nahi batate.']);
  var wa='https://wa.me/919802023536?text='+encodeURIComponent('Namaste SureNest, mujhe '+p.name+' ki detail chahiye');
- el.innerHTML='<div class="photo-ph"><span>Photo jald aayegi</span></div><h1 style="margin-top:24px"></h1><table class="spec">'+rows.map(function(r){return '<tr><th></th><td></td></tr>';}).join('')+'</table><p style="margin-top:22px"><a class="btn" href="tel:+919802023536">Call Advisor</a><a class="btn gold" href="'+wa+'">WhatsApp Enquiry</a></p>';
+ el.innerHTML=(p.image?'<img src="'+p.image+'" alt="'+p.name+'" style="width:100%;height:320px;object-fit:cover;object-position:50% 55%;display:block">':'<div class="photo-ph"><span>Photo jald aayegi</span></div>')+'<h1 style="margin-top:24px"></h1><table class="spec">'+rows.map(function(r){return '<tr><th></th><td></td></tr>';}).join('')+'</table><p style="margin-top:22px"><a class="btn" href="tel:+919802023536">Call Advisor</a><a class="btn gold" href="'+wa+'">WhatsApp Enquiry</a></p>';
  el.querySelector('h1').textContent=p.name;
  var trs=el.querySelectorAll('tr');rows.forEach(function(r,i){trs[i].children[0].textContent=r[0];trs[i].children[1].textContent=r[1]||'On request';});
 }).catch(function(){document.getElementById('detail').innerHTML='<h1>Detail load nahi hui</h1><p>Call karein <a href="tel:+919802023536">9802023536</a>.</p>';});

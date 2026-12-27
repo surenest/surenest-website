@@ -1,5 +1,5 @@
 {
- "lastUpdated": "2026-12-26",
+ "lastUpdated": "2026-12-27",
  "phone": "9802023536",
  "properties": [
   {
@@ -141,8 +141,9 @@
    "ratePerGaj": null,
    "rate": "Rate on request",
    "status": "Enquiry open",
-   "lastUpdated": "2026-12-26",
-   "notes": "Plot available with SureNest in M2K Sector 5 Dharuhera layout (B/C/D/E/H/J blocks, 45m/24m/12m sector roads). Size and rate confirm karke. RERA not confirmed."
+   "lastUpdated": "2026-12-27",
+   "notes": "Plot available with SureNest in M2K Sector 5 Dharuhera layout (B/C/D/E/H/J blocks, 45m/24m/12m sector roads). Size and rate confirm karke. RERA not confirmed.",
+   "image": "/m2k-county-dharuhera.svg"
   }
  ]
 }
