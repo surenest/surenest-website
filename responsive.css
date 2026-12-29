@@ -1,0 +1,104 @@
+/* SureNest responsive layer (added 2026-12-29).
+   Loaded last on every public page. Mobile (<=759px) keeps the existing
+   look; this file only widens/grids the layout on tablet and desktop and
+   hides the mobile call/WhatsApp bottom bar where it is not needed.
+   To revert: remove the <link> to this file from the pages. */
+
+img{max-width:100%}
+main,.wrap{box-sizing:border-box}
+.grid > *,.cats > *,.card{min-width:0}
+.cat{overflow-wrap:break-word}
+section.hero{margin-top:0}
+.meta{overflow-wrap:break-word}
+
+/* Property detail pages: nav added next to the logo (see property/*.html).
+   Hidden on phones, where the breadcrumb/footer links already cover it. */
+.sn-prop-nav{display:none}
+@media(min-width:760px){
+  .sn-prop-nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+  .sn-prop-nav a{color:#F5F1E8;text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .sn-prop-nav a:hover{color:#D6B45C}
+  .sn-prop-nav a.sn-prop-call{border:1px solid #D6B45C;padding:10px 16px}
+}
+
+/* ---------- Tablet ---------- */
+@media(min-width:760px) and (max-width:1023px){
+  main{max-width:980px}
+  main:has(> .card){display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  main:has(> .card) > *{grid-column:1/-1;min-width:0}
+  main:has(> .card) > .card{grid-column:auto;margin:0}
+  .card > h2:first-child,.card > h3:first-child{margin-top:0}
+  .sn-header{gap:12px;padding:12px 16px}
+  .sn-nav{gap:14px}
+  .sn-nav a{font-size:11px}
+  /* Homepage header (logo + menu + call + enquire) overflows at tablet
+     widths; tighten it and drop the duplicate call number there. */
+  header{gap:14px}
+  nav.menu{gap:16px}
+  nav.menu a{font-size:11px;letter-spacing:.1em}
+  header .call{display:none}
+  .logo span{font-size:24px}
+  /* Homepage grids: 3 property columns are too tight at tablet width. */
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid > *{min-width:0}
+  .cats{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ---------- Desktop ---------- */
+@media(min-width:1024px){
+  /* Mobile-only bars off; chat bubble sits in the corner instead of
+     floating above a bar that is no longer there. */
+  .bottombar,.stickybar{display:none!important}
+  #sn-btn{bottom:24px!important;right:24px!important}
+  body{padding-bottom:0}
+
+  /* Wider, consistent container (was 860-920px on inner pages). */
+  main{max-width:1200px;padding-bottom:64px}
+  .wrap,.sn-footer .wrap,footer .wrap{max-width:1200px}
+  .sn-footer,footer{padding-bottom:56px}
+
+  /* Header content aligned to the same container as the page body. */
+  .sn-header,header{padding-left:max(20px,calc((100% - 1200px)/2));padding-right:max(20px,calc((100% - 1200px)/2))}
+
+  /* Property/category cards: 3-column grid instead of one tall stack.
+     Non-card children of <main> keep spanning the full width. */
+  main:has(> .card){display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+  main:has(> .card) > *{grid-column:1/-1;min-width:0}
+  main:has(> .card) > .card{grid-column:auto;margin:0}
+  .card > h2:first-child,.card > h3:first-child{margin-top:0}
+
+  /* Enquiry form: two columns (name/requirement/budget | mobile/area/
+     message), consent + button + note full width. Field order in the
+     markup is label,field,label,field... so pairs are placed by position. */
+  .enquiry{padding:36px 40px}
+  .enquiry-form{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
+  .enquiry-form > :nth-child(1),.enquiry-form > :nth-child(2),
+  .enquiry-form > :nth-child(5),.enquiry-form > :nth-child(6),
+  .enquiry-form > :nth-child(9),.enquiry-form > :nth-child(10){grid-column:1}
+  .enquiry-form > :nth-child(3),.enquiry-form > :nth-child(4),
+  .enquiry-form > :nth-child(7),.enquiry-form > :nth-child(8),
+  .enquiry-form > :nth-child(11),.enquiry-form > :nth-child(12){grid-column:2}
+  .enquiry-form > :nth-child(1),.enquiry-form > :nth-child(3){grid-row:1}
+  .enquiry-form > :nth-child(2),.enquiry-form > :nth-child(4){grid-row:2}
+  .enquiry-form > :nth-child(5),.enquiry-form > :nth-child(7){grid-row:3}
+  .enquiry-form > :nth-child(6),.enquiry-form > :nth-child(8){grid-row:4}
+  .enquiry-form > :nth-child(9),.enquiry-form > :nth-child(11){grid-row:5}
+  .enquiry-form > :nth-child(10),.enquiry-form > :nth-child(12){grid-row:6}
+  .enquiry-form > .consent,.enquiry-form > button,.enquiry-form > .form-note{grid-column:1/-1}
+  .enquiry-form > button{justify-self:start}
+
+  /* Homepage polish: search and news slider use the desktop width,
+     hero/category tiles lose their excess empty height. */
+  .hero{padding:76px 24px 64px}
+  .search{max-width:1040px}
+  .news-slider{max-width:980px}
+  .news-slide img.poster{max-height:430px}
+  .cat{padding:24px}
+
+  /* Property detail pages (plain template, no luxury.css): wider page,
+     photo beside the text instead of one huge stacked image. */
+  main:has(> img){max-width:1100px}
+  main > img{float:left;width:57%!important;height:auto;max-height:520px;object-fit:cover!important;margin:6px 36px 24px 0}
+  main > p{max-width:820px}
+  main .cta{clear:both}
+}
