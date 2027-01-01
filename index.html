@@ -502,6 +502,22 @@ nav.main a.active,nav.main a:hover{color:var(--gold);border-bottom-color:var(--g
 .form-note{font-size:13px;color:var(--muted);text-align:center;line-height:1.55}
 @media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}.search-card{padding:20px}}
+
+/* Floating controls audit 2027-01-01: one clean corner each, no overlap */
+.wa-float{right:16px!important;left:auto!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;width:56px!important;height:56px!important;z-index:60!important}
+#sn-btn{left:16px!important;right:auto!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;width:56px!important;height:56px!important;z-index:60!important}
+#sn-card{left:0!important;right:auto!important;z-index:95!important;border-radius:0 24px 24px 0!important;transform:translateX(-105%)!important}
+#sn-card.sn-open{transform:translateX(0)!important}
+#sn-top{border-radius:0 24px 0 0!important}
+.enquiry-tab{right:0!important;left:auto!important;top:42%!important;z-index:65!important}
+.enquiry-overlay{z-index:92!important}
+.enquiry-panel{z-index:96!important}
+@media(max-width:560px){
+ .wa-float,#sn-btn{width:52px!important;height:52px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+ .wa-float{right:14px!important}
+ #sn-btn{left:14px!important}
+ .enquiry-tab{top:44%!important}
+}
 </style>
 </head>
 <body>
