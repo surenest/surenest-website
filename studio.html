@@ -1,277 +1,282 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta name="robots" content="noindex,nofollow">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surenest AI Agent Studio — Sowing Trust, Growing Wealth</title>
-<link rel="icon" href="/surenest-logo-favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/surenest-logo-new.png">
-<style>
-:root{--navy:#101C2C;--navy2:#16263C;--gold:#C6A46A;--ivory:#F5F1E8;--muted:rgba(245,241,232,.72);--line:rgba(198,164,106,.35);--green:#2ECC71;--red:#E74C3C}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--navy);color:var(--ivory);min-height:100vh}
-header{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line);background:var(--navy2);position:sticky;top:0;z-index:5}
-.logo{width:52px;height:52px;object-fit:contain;border-radius:50%;background:var(--ivory);padding:5px;border:2px solid var(--gold)}
-header h1{font-family:Georgia,serif;font-size:20px;letter-spacing:.4px}
-header .tag{color:var(--gold);font-style:italic;font-family:Georgia,serif;font-size:13px}
-nav{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;background:var(--navy2);border-bottom:1px solid var(--line);position:sticky;top:85px;z-index:5}
-nav button{flex:1;min-width:78px;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ivory);font-size:15px;font-weight:700;cursor:pointer}
-nav button.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-main{max-width:820px;margin:0 auto;padding:18px 16px 40px}
-section{display:none}
-section.active{display:block}
-.card{background:rgba(245,241,232,.06);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
-.card h2{font-family:Georgia,serif;font-size:20px;margin-bottom:8px}
-.card h3{font-family:Georgia,serif;font-size:17px;margin:14px 0 8px;color:var(--gold)}
-.card p,.card li{font-size:15px;line-height:1.65;color:var(--muted)}
-.card ul{padding-left:20px}
-.badge{display:inline-block;background:var(--green);color:#062b16;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;vertical-align:middle;margin-left:8px}
-.badge.demo{background:var(--gold);color:var(--navy)}
-label{display:block;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
-textarea,select,input[type=tel],input[type=time],input[type=number]{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(245,241,232,.35);background:rgba(16,28,44,.7);color:var(--ivory);font-size:15px;font-family:Arial,sans-serif;line-height:1.55}
-textarea{min-height:230px;resize:vertical}
-.btn{display:inline-block;width:100%;text-align:center;padding:15px;border:none;border-radius:13px;background:var(--gold);color:var(--navy);font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;margin-top:14px}
-.btn.secondary{background:transparent;color:var(--gold);border:2px solid var(--gold)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.note{border-left:4px solid var(--gold);background:rgba(198,164,106,.12);padding:12px 14px;border-radius:0 12px 12px 0;margin-top:14px}
-.note p{color:var(--ivory)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
-.status{color:var(--green);font-weight:800}
-.empty{text-align:center;padding:18px 8px;color:var(--muted);font-size:15px;line-height:1.6}
-.switchRow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
-.switchRow p{flex:1}
-.switch{position:relative;width:62px;height:34px;flex:0 0 62px}
-.switch input{opacity:0;width:0;height:0}
-.slider{position:absolute;inset:0;background:rgba(245,241,232,.25);border-radius:999px;cursor:pointer;transition:.2s}
-.slider:before{content:"";position:absolute;width:26px;height:26px;left:4px;top:4px;background:var(--ivory);border-radius:50%;transition:.2s}
-.switch input:checked + .slider{background:var(--green)}
-.switch input:checked + .slider:before{transform:translateX(28px)}
-.costGrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
-.cost{background:var(--ivory);color:var(--navy);border-radius:14px;padding:16px}
-.cost h4{font-family:Georgia,serif;font-size:17px;margin-bottom:6px}
-.cost p{color:#334155}
-.cost .price{font-size:22px;font-weight:800;color:var(--navy);margin:6px 0}
-.flow{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-.step{background:rgba(16,28,44,.65);border:1px solid var(--line);border-radius:13px;padding:13px 15px;font-size:15px;line-height:1.55}
-.step b{color:var(--gold)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--gold);color:var(--navy);font-weight:800;padding:14px 20px;border-radius:999px;transition:.25s;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:92vw;text-align:center}
-#toast.show{transform:translateX(-50%) translateY(0)}
-.foot{text-align:center;color:var(--muted);font-size:12px;line-height:1.7;padding:0 16px 28px}
-@media(min-width:640px){.costGrid{grid-template-columns:1fr 1fr}header h1{font-size:24px}}
-</style>
-</head>
-<body>
-<header>
-  <img class="logo" src="/surenest-logo-new.png" alt="Surenest Private Limited logo">
-  <div>
-    <h1>Surenest AI Agent Studio</h1>
-    <div class="tag">Sowing Trust, Growing Wealth</div>
-  </div>
-</header>
-
-<nav>
-  <button class="active" data-tab="agents">Agents</button>
-  <button data-tab="calls">Calls</button>
-  <button data-tab="leads">Leads</button>
-  <button data-tab="settings">Settings</button>
-  <a href="admin.html" style="flex:1;min-width:78px;padding:12px 8px;border-radius:12px;border:2px solid var(--gold);background:var(--gold);color:var(--navy);font-size:15px;font-weight:800;text-align:center;text-decoration:none">🔐 Admin</a>
-</nav>
-
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SureNest Apna Call Agent — Studio</title>
+<style>:root{--g:#073B2E;--gold:#D6B45C;--iv:#F5F1E8;--sage:#A9B9A8}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--g);color:var(--iv)}header{padding:18px;border-bottom:3px double var(--gold);text-align:center}h1{font-family:Georgia,serif;color:var(--gold);margin:4px 0;font-size:26px}.sub{color:var(--sage);font-size:14px}nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px;justify-content:center}button{background:transparent;color:var(--iv);border:1px solid var(--gold);border-radius:20px;padding:9px 14px;font-size:15px}button.on{background:var(--gold);color:var(--g);font-weight:700}main{max-width:760px;margin:auto;padding:14px}.card{border:1px solid var(--gold);border-radius:14px;padding:16px;margin:12px 0;background:rgba(255,255,255,.04)}input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid var(--sage);font-size:16px}.big{background:var(--gold);color:var(--g);font-weight:700;width:100%;padding:14px;border-radius:12px;border:0;font-size:17px}.off{color:#ffb3b3;font-weight:700}.msg{padding:10px;border-radius:12px;margin:8px 0;max-width:88%}.agent{background:rgba(214,180,92,.18)}.me{background:rgba(255,255,255,.12);margin-left:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #ffffff33;padding:8px;text-align:left}.small{font-size:13px;color:var(--sage)}footer{text-align:center;padding:20px;color:var(--sage);font-size:13px}</style></head><body>
+<header><div class="sub">SURENEST PRIVATE LIMITED • Sowing Trust • Growing Wealth</div><h1>Apna Call Agent — Studio</h1><div class="sub">Dimaag + Script + Lead Queue apna (free) • Phone line rented (paid) • <span class="off">Kill-Switch: OFF — koi asli call nahi jayegi</span></div></header>
+<nav><button data-t="test" class="on">1. Baat Test Karo</button><button data-t="train">2. Agent Ko Sikhao</button><button data-t="meeting">3. Meeting</button><button data-t="queue">Lead List</button><button data-t="log">Call Log</button><button data-t="provider">Kharcha</button><button data-t="script">Script</button></nav>
 <main>
-  <!-- AGENTS -->
-  <section id="agents" class="active">
-    <div class="card">
-      <h2>SureNest AI Calling Agent <span class="badge">● LIVE</span></h2>
-      <p>Hindi voice agent — enquiry wali lead ki requirement note karta hai. Rate, RERA ya possession ka koi daava nahi karta.</p>
-
-      <label for="voiceSelect">Voice</label>
-      <select id="voiceSelect">
-        <option value="hi-male">Hindi — Male (browser voice)</option>
-        <option value="hi-female">Hindi — Female (browser voice)</option>
-      </select>
-
-      <label for="langSelect">Language</label>
-      <select id="langSelect">
-        <option value="hi-IN" selected>Hindi (hi-IN) + simple English</option>
-        <option value="en-IN">English (en-IN)</option>
-      </select>
-
-      <label for="promptBox">Agent Prompt (locked script)</label>
-      <textarea id="promptBox"></textarea>
-
-      <button class="btn" id="saveAgentBtn">Save Agent</button>
-      <button class="btn secondary" id="resetPromptBtn">Original Script Wapas Lao</button>
-    </div>
-
-    <div class="card">
-      <h2>Get a call from agent <span class="badge demo">WEB TEST</span></h2>
-      <p>Apna number daalkar test karo — abhi agent browser me awaaz se baat karega.</p>
-      <label for="testPhone">Mobile Number</label>
-      <input type="tel" id="testPhone" inputmode="numeric" maxlength="13" placeholder="98020 23536">
-      <a class="btn" href="ai-advisor.html">🎙️ Web Call Shuru Karo (Free)</a>
-      <div class="note">
-        <p><b>Sach baat:</b> Abhi web call (browser mic) bilkul free hai. Asli phone call ke liye telephony line lagegi — uska per-minute kharcha hota hai. Phone wala hissa Settings tab me cost ke saath samjhaya hai.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CALLS -->
-  <section id="calls">
-    <div class="card">
-      <h2>Call History</h2>
-      <p>Agent ki har call yahan dikhegi — number, time, duration aur result.</p>
-      <div style="overflow-x:auto;margin-top:12px">
-      <table>
-        <thead><tr><th>Date / Time</th><th>Number</th><th>Duration</th><th>Status</th><th>Cost</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>27 Dec 2026<br>7:34 PM</td>
-            <td>+91 98020 23536<br><small>(Gorav — test call)</small></td>
-            <td>2m 26s</td>
-            <td class="status">Completed</td>
-            <td>₹0</td>
-          </tr>
-        </tbody>
-      </table>
-      </div>
-      <div class="empty">Agli calls yahan apne aap judti jayengi.<br>Abhi tak sirf 1 test call hui hai — kisi customer ko call nahi gayi.</div>
-    </div>
-  </section>
-
-  <!-- LEADS -->
-  <section id="leads">
-    <div class="card">
-      <h2>Lead Flow — Kaise Kaam Karta Hai</h2>
-      <div class="flow">
-        <div class="step"><b>1. Website enquiry</b> — koi surenest.in par form bharta hai, ya WhatsApp/Instagram se enquiry karta hai.</div>
-        <div class="step"><b>2. CRM entry</b> — naam, number, budget apne aap CRM sheet me likh jata hai, Gorav ko email alert aata hai.</div>
-        <div class="step"><b>3. Agent call</b> — sirf enquiry wale ko, subah 10 se raat 9 ke beech, agent requirement note karta hai (area, budget, size, timeline, site visit day).</div>
-        <div class="step"><b>4. Result CRM me</b> — call ka summary CRM Notes me, hot lead par 🔥 alert. Deal insaan hi band karega.</div>
-      </div>
-      <a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1P3p_LkuQLy7NN9ehxKSKclaRzP4iDDqJVcSkz0khdiw/edit">📋 CRM Sheet Kholo</a>
-      <div class="note"><p>Website → CRM wala hissa <b>live hai aur test pass hai</b>. Agent call wala hissa phone line judne ke baad chalu hoga.</p></div>
-    </div>
-  </section>
-
-  <!-- SETTINGS -->
-  <section id="settings">
-    <div class="card">
-      <h2>Call Settings <span class="badge demo">DEMO SAVE</span></h2>
-      <div class="switchRow">
-        <p><b>AI Calling ON/OFF (kill-switch)</b><br>OFF hai to agent kisi ko call nahi karega, sirf email alert aayega.</p>
-        <label class="switch"><input type="checkbox" id="killSwitch"><span class="slider"></span></label>
-      </div>
-      <div class="row">
-        <div><label for="callFrom">Call Time — Shuru</label><input type="time" id="callFrom" value="10:00"></div>
-        <div><label for="callTo">Call Time — Khatam</label><input type="time" id="callTo" value="21:00"></div>
-      </div>
-      <label for="maxCalls">Ek Number Ko Din Me Max Call</label>
-      <input type="number" id="maxCalls" min="1" max="3" value="1">
-      <div class="note"><p><b>Do-not-call:</b> Jo mana kare, use dobara kabhi call nahi hogi. Sirf enquiry walo ko hi call jayegi — kharidi hui list par kabhi nahi.</p></div>
-      <button class="btn" id="saveSettingsBtn">Save Settings</button>
-    </div>
-
-    <div class="card">
-      <h2>Phone Call Ke Liye Cost</h2>
-      <p>Web call free hai. Asli phone number par call karne ke 2 raaste hain:</p>
-      <div class="costGrid">
-        <div class="cost">
-          <h4>Raasta 1 — Bolna (kiraye ka)</h4>
-          <div class="price">₹929 + GST</div>
-          <p>Ek baar top-up. Phir ~₹3.68/minute. Trial me sirf verified number par call jati hai — top-up ke baad asli lead par call khulegi ya nahi, iski likhit guarantee dashboard par nahi mili.</p>
-        </div>
-        <div class="cost">
-          <h4>Raasta 2 — Apna System</h4>
-          <div class="price">~₹740 / mahina</div>
-          <p>100 lead × 2 minute ke hisaab se (Plivo line + Sarvam awaaz). Apna Indian number lene ke liye KYC lagegi — PAN + Aadhaar/GST, company ke liye CIN + GST.</p>
-        </div>
-      </div>
-      <div class="note"><p><b> Salah:</b> Pehli deal ki income aane tak free web agent + Bolna free credit hi sahi hai. Paisa Gorav ki haan ke bina nahi lagega.</p></div>
-    </div>
-  </section>
-</main>
-
-<div class="foot">Surenest Private Limited • surenest.in • WhatsApp 98020 23536<br>Ye Studio prototype hai — prompt/settings is phone/browser me save hote hain.</div>
-<div id="toast"></div>
-
+<section id="test"><div class="card"><div id="chat"></div><input id="inp" placeholder="Jawab likho…"><button class="big" onclick="send()">Bhejo</button><button class="big" style="margin-top:8px;background:transparent;color:var(--iv);border:1px solid var(--gold)" onclick="resetChat()">Dobara Shuru</button><p class="small">Agent sawal ka jawab bhi dega, requirement bhi note karega. Rate/RERA/possession ka jhootha vaada kabhi nahi. Khatm hone par summary Lead Queue + Call Log me save hogi (isi phone/browser me).</p></div></section>
+<section id="train" hidden><div class="card"><h3>Agent Ko Project Sikhao — bilkul simple</h3><p class="small">Bas ye bhar do, Save dabao. Agent client ko yahi batayega. Sale rate agent kabhi nahi bolega — rate on request rahega. Rent sirf expectation bolega, final table par confirm hoga.</p>
+<label>1. Project / Property ka naam<input id="tname" placeholder="Jaise: Rewari Sector 22 wala plot"></label>
+<label>2. Area kahan hai?<input id="tarea" placeholder="Jaise: Rewari / Dharuhera / Gurugram"></label>
+<label>3. Kya hai?<select id="ttype"><option>Plot</option><option>Flat</option><option>Commercial / SCO</option><option>Rent / Lease</option><option>Industrial</option><option>Agricultural Land</option></select></label>
+<label>4. Size kitna hai?<input id="tsize" placeholder="Jaise: 200 Gaj / 3 BHK / 1 Acre"></label>
+<label>5. Rent / Rate expectation (andaaz)<input id="texp" placeholder="Jaise: 50 lakh / 25000 mahina rent"></label>
+<label>6. Khaas baatein (1-2 line)<textarea id="thigh" rows="2" placeholder="Jaise: Main road ke paas hai, registry ke liye team paper dikhayegi"></textarea></label>
+<label>7. Agent kya bole?<textarea id="tsay" rows="2" placeholder="Jaise: Site dekhna sabse sahi rahega"></textarea></label>
+<label>8. Agent kya NA bole?<textarea id="tdont" rows="2" placeholder="Jaise: Rate pakka mat bolo, possession date mat bolo"></textarea></label>
+<button class="big" onclick="saveTraining()">Save Karo — Agent Seekh Jayega</button>
+<p id="trainmsg" class="small"></p><h3>Sikhaye hue project</h3><div id="trainlist"></div>
+<button class="big" style="margin-top:8px;background:transparent;color:var(--iv);border:1px solid var(--gold)" onclick="testSuggest()">Test Karo: Agent Kya Suggest Karega?</button><p id="suggestresult" class="small"></p></div></section>
+<section id="meeting" hidden><div class="card"><h3>Meeting List</h3><p class="small">Agent client se din/time poochhkar meeting yahan note karega. Meeting se pehle reminder jayega (line judne par). Inventory na mile to agent 2-3 din me dhundhkar update call ka vaada karega, phir final call par option suggest karega.</p><div id="meetinglist"></div></div></section>
+<section id="queue" hidden><div class="card"><h3>Enquiry Lead Daalo</h3><input id="qname" placeholder="Naam"><input id="qphone" placeholder="Mobile (10 digit)" inputmode="tel"><input id="qarea" placeholder="Area (Rewari / Dharuhera / Gurugram)"><select id="qconsent"><option value="">Consent mila? — chuno</option><option value="yes">Haan, enquiry/call consent hai</option><option value="no">Nahi / pata nahi</option></select><button class="big" onclick="addLead()">Queue Me Daalo</button><p class="small">Rule: consent + subah 10–raat 9 + din me max 1 call + mana kare to kabhi dobara nahi. Cold list kabhi nahi.</p><div id="qlist"></div><button class="big" style="margin-top:8px" onclick="exportCSV()">CSV Download (CRM ke liye)</button></div><div class="card"><h3>Inventory Aate Hi Call Trigger (design test)</h3><p class="small">Nayi verified inventory lead ki requirement se match kare to agent turant call karega — sirf consent ho, subah 10–raat 9 ho, din me max 1 call, aur kill-switch ON ho. <b>Abhi kill-switch OFF hai, isliye asli call nahi jayegi — sirf ready/blocked status dikhega.</b></p><input id="invarea" placeholder="Inventory area (jaise Rewari)"><input id="invtype" placeholder="Inventory type (Plot / Flat / Commercial)"><select id="invverified"><option value="">Inventory verified hai?</option><option value="yes">Haan, paper/detail check ho gaya</option><option value="no">Nahi, abhi check nahi</option></select><button class="big" onclick="inventoryTrigger()">Match Check Karo (call nahi jayegi)</button><p id="invresult" class="small"></p></div></section>
+<section id="log" hidden><div class="card"><h3>Call / Test Log</h3><div id="loglist"></div></div></section>
+<section id="provider" hidden><div class="card"><h3>Phone Line — Trial / Rent Wala System</h3>
+<p class="small"><b>Abhi status: CONNECT-READY, asli line connected nahi.</b> Kill-Switch OFF hai, koi call nahi jayegi. Signup/payment Gorav ki OK ke bina nahi.</p>
+<h3>1) Bolna — hamara trial pehle se hai ✅</h3>
+<p class="small">Account/agent bana hai, $5 free credit, test call Gorav ke verified number par pass. Trial me sirf verified number, 2 call ek saath. Rate Value ₹3.68/min, Standard ₹5.52/min + GST; number ~₹460/mahina, Indian number KYC ke baad. <a href="https://www.bolna.ai/ai-outbound-calling" target="_blank" rel="noopener">Bolna page kholo</a></p>
+<h3>2) Plivo — 3 hafte free credit</h3>
+<p class="small">Naye account par ₹1,000 / $10 free credit, card nahi chahiye (docs: pehle 3 hafte). India call ₹0.38/min, number ₹200/mahina, Agent Studio $0.03/min alag. Indian number ke liye India-registered business KYC (GST/incorporation/Udyam). <a href="https://www.plivo.com/pricing/" target="_blank" rel="noopener">Plivo pricing kholo</a></p>
+<h3>3) Exotel — 7 din trial</h3>
+<p class="small">7-day trial + 500 free credits, lekin AI voice/AgentStream plan me shamil nahi, sales quote alag; paid plan ₹9,999 se. Isliye abhi mehenga.</p>
+<h3>4) Sarvam — sirf awaaz/dimaag, phone line nahi</h3>
+<p class="small">Signup par ₹100 free credit, credit expire nahi. Sunna ₹0.49/min, bolna ₹2/1,000 akshar + GST. Phone line Plivo/Bolna se alag lagegi. <a href="https://www.sarvam.ai/api-pricing" target="_blank" rel="noopener">Sarvam pricing kholo</a></p>
+<h3>5) Ringg / Retell — abhi nahi</h3>
+<p class="small">Ringg ₹6/connected min + number ₹499/mahina, free credit amount published nahi. Retell $10 free credit lekin number US/Canada, India call mehenga aur apna trunk chahiye.</p>
+<p class="small"><b>Legal:</b> Lead follow-up/promotional call 140-series number + DLT registration se; AI/automated call provider ko pehle declare; sirf enquiry/consent, subah 10–raat 9, DND/opt-out ka samman, cold list kabhi nahi. Bolna docs me Tata DLT portal fee ₹5,900.</p>
+<h3>Kharcha Calculator</h3><select id="prov"><option>Bolna (rented pura agent) — ₹3.68/min</option><option>Plivo + Sarvam (apna system) — ≈₹2.7/min + number ₹200</option><option>Web/browser agent — ₹0 (phone call nahi)</option></select><label>Lead / mahina <input id="leads" type="number" value="100"></label><label>Minute / call <input id="mins" type="number" value="2"></label><button class="big" onclick="calc()">Kharcha Dekho</button><p id="cost"></p>
+<p class="small">⚠️ API key yahan mat daalo. Key sirf server / Apps Script Properties me jaati hai.</p>
+<h3>Live Kaise Hoga — Simple Steps</h3>
+<p class="small">1. Gorav OK de to Studio website par live (surenest.in/studio.html).<br>2. Bolna trial se apne verified number par test call check.<br>3. Plivo trial signup Gorav khud kare (KYC documents uske), phir number/API key server me connect.<br>4. DLT + 140 number + AI declaration.<br>5. Kill-switch ON sirf enquiry leads, 10 AM–9 PM.</p>
+<h3>CRM Connect Design</h3><p class="small">Website form → Apps Script → CRM sheet row + email alert (live hai) → Lead Queue → (line judne par) provider call → webhook result → CRM Notes/Stage update → Gorav ko dusra email.</p>
+<h3>Inventory Trigger Design</h3><p class="small">Nayi verified inventory match → consent + 10 AM–9 PM + din me max 1 call + do-not-call check → kill-switch ON ho to turant call, OFF ho to sirf READY queue.</p></div></section>
+<section id="script" hidden><div class="card"><h3>Human-Like Script — Hindi + English (trained)</h3><p><b>Intro:</b> Namaste. This is SureNest Private Limited — hum yahan property advisory ka kaam karte hain. Agar aapke paas 2 minute ka time ho, to kya hum baat kar sakte hain?</p><p><b>English intro:</b> Hello, this is SureNest Private Limited. We work in property advisory. If you have 2 minutes, may we speak?</p><p class="small">Client jis language me bole, agent usi me jawab deta hai — Hindi sawal ka Hindi/Hinglish jawab, English sawal ka English jawab, beech me natural switch. Agent pehle sawal ka seedha jawab deta hai, phir ek chhota sawal poochhta hai — list nahi padhta. Rate on request, RERA/possession paper se confirm, AIIMS/master-plan/highway par date ka vaada nahi, guarantee kabhi nahi. Busy ho to callback time, mana kare to dobara call nahi. AI poochhe to sach. OTP/bank/Aadhaar kabhi nahi.</p><p class="small"><b>Inventory trigger:</b> nayi verified inventory lead se match kare to agent turant call karega — consent + subah 10–raat 9 + din me max 1 call + kill-switch ON. Abhi kill-switch OFF hai, call nahi jayegi.</p><p class="small"><b>Meeting + Inventory:</b> Agent meeting/site-visit ka din-time khud poochhega, note karke reminder set karega. Trained inventory match kare to area/type/size/rent-expectation ke saath suggest karega (sale rate on request). Match na mile to 2-3 din inventory dhundhkar update call, phir final call. Training ke liye upar "2. Agent Ko Sikhao" tab hai — bilkul simple form.</p><p class="small">Test karke dekho: Rate kya hai? / What is the price? / AIIMS kab chalu hoga? / When will AIIMS start? / Sector 23 me form bhar du? / Should I fill the Sector 23 form?</p></div></section>
+</main><footer>SureNest Private Limited • surenest.in • WhatsApp +91 98020 23536 • support@surenest.in</footer>
 <script>
-var DEFAULT_PROMPT = [
-"Namaste, main Surenest Private Limited ki taraf se bol raha hoon. Aapne property ke baare me enquiry ki thi. Kya main ek minute me aapki requirement samajh sakta hoon?",
-"",
-"Main Surenest ka polite AI calling agent hoon. Hindi + simple English (Hinglish) me baat karta hoon, har jawaab chhota — ek-do line.",
-"",
-"Mera ek hi kaam hai: caller ki requirement note karna, ek sawaal ek baar me:",
-"1. Naam",
-"2. Area (Rewari / Dharuhera / Bawal / Gurugram / other)",
-"3. Kya chahiye: plot, flat, shop/SCO, house, ya lease par land",
-"4. Budget (andaaza chalega)",
-"5. Size (Gaj ya sq ft me)",
-"6. Timeline: turant, 1-3 mahine, ya baad me",
-"7. Site visit: kaunsa din theek rahega",
-"",
-"Rules jo kabhi nahi todne:",
-"- Koi price, rate, discount ya availability NAHI batani. Poochhe to: \"Rate ki sahi jaankari hamari team aapko call karke degi, taaki galat rate na chala jaye.\"",
-"- Kisi project ko RERA approved NAHI kehna. Team exact documents bhejegi.",
-"- Return ya profit ka vaada NAHI karna.",
-"- AI ho ya insaan poochhe to sach: \"Main Surenest ka AI assistant hoon, team ke liye aapki requirement note kar raha hoon.\"",
-"- Mana kare ya dobara call na karne ko kahe to maafi maangkar call band, dobara kabhi call nahi.",
-"- OTP, bank, Aadhaar, PAN ya payment kabhi NAHI maangna.",
-"",
-"End me summary bolkar: \"Dhanyavaad. Hamari team jald hi aapko sahi option ke saath contact karegi. Aap WhatsApp par bhi message kar sakte hain — 98020 23536.\""
-].join("\n");
+const $=id=>document.getElementById(id);let leads=JSON.parse(localStorage.getItem('sn_leads')||'[]'),logs=JSON.parse(localStorage.getItem('sn_logs')||'[]'),inventory=JSON.parse(localStorage.getItem('sn_inventory')||'[]'),meetings=JSON.parse(localStorage.getItem('sn_meetings')||'[]');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['test','train','meeting','queue','log','provider','script'].forEach(t=>$(t).hidden=t!==b.dataset.t);render()});
+/* SureNest agent brain — Hindi + English, client ki language me jawab.
+   Hinglish natural switch. Verified facts only: no invented rate/RERA-approval/
+   possession-date/guarantee. Kill-switch is outside this file (OFF). */
+(function (root) {
+'use strict';
+var AREAS=['Rewari','Dharuhera','Bawal','Gurugram','Sohna','Tauru','Kosli','Pataudi','Bhiwadi','Neemrana','Behror'];
+/* [key, Hindi/Hinglish, English] */
+var QUESTIONS=[
+ ['name','Aapka naam kya hai?','May I know your name, please?'],
+ ['area','Aap kis area me dekh rahe hain — Rewari, Dharuhera, Bawal ya Gurugram?','Which area are you looking in — Rewari, Dharuhera, Bawal or Gurugram?'],
+ ['purpose','Apne rehne ke liye chahiye, ya investment ke liye?','Is it for your own home, or for investment?'],
+ ['type','Plot chahiye, flat, ya dukaan/commercial?','Are you looking for a plot, a flat, or a shop/commercial property?'],
+ ['budget','Budget lagbhag kitna socha hai aapne? Andaaz bhi chalega.','Roughly what budget have you planned? An approximate figure is fine.'],
+ ['size','Size kitna chahiye — jaise kitne Gaj, ya kitne BHK?','What size do you need — for example, how many square yards, or how many BHK?'],
+ ['timeline','Kitne time me lene ka soch rahe hain?','By when are you planning to buy?'],
+ ['callback','Team aapko kis time call kare to sahi rahega?','What time would suit you for a call from our team?']
+];
+var ACK={hi:['Achha, samajh gaya.','Thik hai.','Bilkul, note kar liya.','Haan ji.','Sahi hai.'],
+         en:['Alright, understood.','Okay.','Noted, thank you.','Sure.','That makes sense.']};
+function newState(inventory){return{fields:{},turn:0,done:false,doNotCall:false,lang:'hi',asked:{name:true},askCount:{name:1},skipped:{},lastAsk:'name',inventory:inventory||[],meeting:null,updatePromise:null,suggested:null};}
+function has(s,f){return !!(s.fields[f]&&String(s.fields[f]).trim());}
+function nextQ(s){for(var i=0;i<QUESTIONS.length;i++){var k=QUESTIONS[i][0];if(!has(s,k)&&!s.skipped[k])return QUESTIONS[i];}return null;}
+function L(s,hi,en){return s.lang==='en'?en:hi;}
+function qText(s,q){return s.lang==='en'?q[2]:q[1];}
 
-function toast(msg){
-  var t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  setTimeout(function(){t.classList.remove('show')},2600);
+/* Language pehchano: Devanagari=Hindi; Hinglish shabd vs English shabd gin kar.
+   Barabar ho to pichli language hi rakho (natural switch, baar-baar flip nahi). */
+function detectLang(s,t){
+ var low=' '+t.toLowerCase()+' ';
+ if(/english (me|mein)|speak english|talk in english|in english please/.test(low)){s.lang='en';return;}
+ if(/hindi (me|mein)|speak hindi|talk in hindi|in hindi please/.test(low)){s.lang='hi';return;}
+ if(/[\u0900-\u097F]/.test(t)){s.lang='hi';return;}
+ var hiWords=['mujhe','chahiye','kya','hai','hain','mein','batao','bataiye','kitna','kitni','kitne','kab','nahi','haan','aap','mera','meri','naam','kaise','kahan','kha','bhai','ji','thik','theek','achha','accha','lena','lene','dekh','raha','rahi','rahe','hoga','hogi','lagegi','bhar','du','kar','karo','bhi','aur','par','se','ko','ka','ki','ke','wala','wali','ghar','zameen','dukaan','kagaz','sahi','jaldi','abhi','baad','soch','samajh','gaya','bol','rahe','ho','me','wala','dekhna','lena','chahte'];
+ var enWords=['what','is','the','please','want','looking','when','how','much','many','can','you','your','my','name','price','thank','thanks','hello','hi','i','am','are','for','in','of','to','and','or','will','would','should','do','does','tell','me','about','near','with','this','that','there','any','good','best','buy','buying','need','interested','call','back','later','busy','now','not','no','yes','okay','sure','home','house'];
+ function count(words){var n=0;words.forEach(function(w){if(low.indexOf(' '+w+' ')>=0||low.indexOf(' '+w+'?')>=0||low.indexOf(' '+w+',')>=0||low.indexOf(' '+w+'.')>=0)n++;});return n;}
+ var hi=count(hiWords),en=count(enWords);
+ if(en>hi)s.lang='en';else if(hi>en)s.lang='hi';
+}
+function extract(s,t){
+ if(s.lastAsk==='name'&&/^[A-Za-z]{3,20}(\s[A-Za-z]{3,20})?$/.test(t.trim()))s.fields.name=t.trim();
+ if(s.lastAsk==='budget'&&/^\d/.test(t.trim())&&!s.fields.budget)s.fields.budget=t.trim();
+ if(s.lastAsk==='size'&&/^\d/.test(t.trim())&&!s.fields.size)s.fields.size=t.trim();
+ if(s.lastAsk==='timeline'&&t.trim().length<40&&!s.fields.timeline&&!/rate|rera|loan|aiims|price|when/i.test(t))s.fields.timeline=t.trim();
+ var low=' '+t.toLowerCase()+' ',f=s.fields;
+ AREAS.forEach(function(a){if(low.indexOf(a.toLowerCase())>=0)f.area=a;});
+ if(/sector\s*22/.test(low))f.area='Rewari Sector 22';
+ if(/sector\s*19|ansal/.test(low))f.area='Rewari Sector 19 (Ansal Town side)';
+ if(/kosli/.test(low))f.area='Kosli-Rewari Road';
+ if(/\bplot\b|zameen|jameen|land\b/.test(low))f.type='Plot';
+ if(/\bflat\b|bhk|apartment/.test(low))f.type='Flat';
+ if(/dukaan|dukan|shop|sco|commercial/.test(low))f.type='Commercial / SCO';
+ if(/lease|kiraya|rent/.test(low))f.purpose='Rent / Lease';
+ if(/investment|nivesh/.test(low))f.purpose='Investment';
+ if(/rehne|ghar banana|apne liye|family|own home|to live|for living/.test(low))f.purpose='Rehne ke liye / Own home';
+ var m=t.match(/(\d+(?:\.\d+)?)\s*(lakh|lac|crore|cr)\b/i);if(m)f.budget=m[1]+' '+m[2];
+ m=t.match(/(\d+(?:\.\d+)?)\s*(gaj|sq\.?\s*yd|yard|sq\.?\s*ft)/i);if(m)f.size=m[1]+' '+m[2];
+ m=t.match(/(\d)\s*bhk/i);if(m)f.size=m[1]+' BHK';
+ m=t.match(/(?:mera naam|naam hai|my name is|i am|this is)\s+([A-Za-z]{3,20})(?:\s+([A-Za-z]{3,20}))?/i);
+ if(m&&!/rewari|plot|flat|budget|sector|looking|interested/i.test(m[1])){var nm=m[1];if(m[2]&&!/^(hai|hu|hoon|and|from)$/i.test(m[2]))nm+=' '+m[2];f.name=nm;}
+ if(/turant|jaldi|immediate|urgent|as soon/.test(low)&&!/busy/.test(low))f.timeline='Jaldi / Soon';
+ else if(/(\d+)\s*(mahine|month)/.test(low))f.timeline=t.match(/(\d+\s*(?:mahine|months?))/i)[1];
+ else if(/saal|year/.test(low))f.timeline='1 saal ke aas-paas / Around a year';
+ if(/subah|shaam|dopahar|kal|aaj|parso|somvaar|mangal|budh|guru|shukra|shani|ravi|sunday|monday|tuesday|wednesday|thursday|friday|saturday|morning|evening|afternoon|tomorrow|today|\d{1,2}\s*(baje|am|pm)/.test(low)&&(s.asked.callback||s.asked.meeting)){f.callback=t;if(s.asked.meeting||/meeting|site visit|milna|mil sakte|aana|aa sakta|aa sakti/.test(low)){f.meeting=t;s.meeting={when:t,kind:/site|visit|dekh/.test(low)?'Site Visit':'Meeting',reminder:'Meeting se pehle reminder call/message jayega'};}}
 }
 
-// Tabs
-var tabBtns=document.querySelectorAll('nav button');
-tabBtns.forEach(function(btn){
-  btn.addEventListener('click',function(){
-    tabBtns.forEach(function(b){b.classList.remove('active')});
-    btn.classList.add('active');
-    document.querySelectorAll('main section').forEach(function(s){s.classList.remove('active')});
-    document.getElementById(btn.dataset.tab).classList.add('active');
-    window.scrollTo(0,0);
-  });
-});
+/* ===== Training / Inventory / Meeting (Gorav simple system) =====
+   Gorav project train karega: naam, area, type, size, rent/rate expectation,
+   khaas baatein, kya bolna, kya nahi bolna. Agent sirf trained baat bolega.
+   Sale rate kabhi nahi (rate on request); rent sirf "expectation" bolkar,
+   final confirm table par. */
+function moneyNum(x){if(!x)return null;var t=String(x).toLowerCase().replace(/,/g,'');var m=t.match(/(\d+(?:\.\d+)?)\s*(crore|cr|lakh|lac|hazaar|hazar|k)?/);if(!m)return null;var n=parseFloat(m[1]);if(/crore|cr/.test(m[2]||''))n*=10000000;else if(/lakh|lac/.test(m[2]||''))n*=100000;else if(/hazaar|hazar|k/.test(m[2]||''))n*=1000;return n;}
+function matchInventory(fields,inventory){
+ fields=fields||{};inventory=inventory||[];
+ var scored=inventory.filter(function(inv){return inv&&inv.name;}).map(function(inv){
+  var score=0,why=[];
+  function norm(x){return String(x||'').toLowerCase();}
+  if(fields.area&&inv.area&&(norm(fields.area).indexOf(norm(inv.area))>=0||norm(inv.area).indexOf(norm(fields.area))>=0||norm(inv.area).split(/[\s,]+/).some(function(w){return w.length>3&&norm(fields.area).indexOf(w)>=0;}))){score+=3;why.push('area match');}
+  if(fields.type&&inv.type&&(norm(fields.type).indexOf(norm(inv.type).split('/')[0].trim())>=0||norm(inv.type).indexOf(norm(fields.type).split('/')[0].trim())>=0)){score+=3;why.push('type match');}
+  var b=moneyNum(fields.budget),e=moneyNum(inv.expectation);
+  if(b&&e&&fields.purpose&&/rent|lease/i.test(fields.purpose)){if(e<=b*1.2){score+=2;why.push('rent expectation budget ke paas');}}
+  else if(b&&e){if(e<=b*1.25){score+=2;why.push('expectation budget ke paas');}}
+  if(fields.size&&inv.size&&norm(inv.size).indexOf(norm(fields.size).split(' ')[0])>=0){score+=1;why.push('size match');}
+  return{inventory:inv,score:score,why:why};
+ }).filter(function(x){return x.score>=3;}).sort(function(a,b){return b.score-a.score;});
+ return scored;
+}
+function suggestText(s,match){
+ var inv=match.inventory;
+ var rent=/rent|lease|kiraya/i.test(String(s.fields.purpose||''))||/rent|lease/i.test(String(inv.type||''));
+ var parts=[];
+ if(s.lang==='en'){
+  parts.push('As per your requirement, one option is '+inv.name+(inv.area?' in '+inv.area:'')+(inv.type?', '+inv.type:'')+(inv.size?', '+inv.size:'')+'.');
+  if(inv.highlights)parts.push(inv.highlights);
+  if(rent&&inv.expectation)parts.push('Expected rent is around '+inv.expectation+' — final rent will be confirmed on the table, not promised here.');
+  else parts.push('Rate is on request — our team will confirm the final rate clearly on the table.');
+  if(inv.say)parts.push(inv.say);
+ }else{
+  parts.push('Aapki requirement ke hisaab se ek option hai — '+inv.name+(inv.area?', '+inv.area:'')+(inv.type?', '+inv.type:'')+(inv.size?', '+inv.size:'')+'.');
+  if(inv.highlights)parts.push(inv.highlights);
+  if(rent&&inv.expectation)parts.push('Rent expectation lagbhag '+inv.expectation+' hai — final rent table par confirm hoga, yahan vaada nahi karunga.');
+  else parts.push('Rate on request hai — final rate team table par saaf confirm karegi.');
+  if(inv.say)parts.push(inv.say);
+ }
+ return parts.join(' ');
+}
+function inventoryAnswer(s){
+ var matches=matchInventory(s.fields,s.inventory);
+ if(matches.length){s.suggested=matches[0].inventory.name;
+  return{text:suggestText(s,matches[0]),ask:'meeting',q:L(s,'Kya hum iski meeting ya site visit rakh lein? Aap kis din, kis time free honge?','Shall we schedule a meeting or site visit for this? Which day and time suits you?')};}
+ s.updatePromise='2-3 din';
+ return{text:L(s,'Sach bolun to abhi aapki requirement jaisi pakki inventory mere paas trained nahi hai, jhootha option nahi dunga. Hum 2-3 din ka time lete hain — inventory dhundhkar aapko update call karenge, phir final call par sahi option suggest karenge.','To be honest, I do not have a confirmed option matching your requirement trained with me yet, and I will not invent one. Please give us 2-3 days — we will search inventory and call you with an update, then suggest the right option on the final call.'),
+  ask:'callback',q:L(s,'Update call kis time karna sahi rahega?','What time would suit you for the update call?')};
+}
+function meetingAnswer(s){
+ if(s.meeting)return{text:L(s,'Pakka, meeting note ho gayi — '+s.meeting.when+'. Usse pehle reminder bhi jayega, aap befikar rahiye.','Done, your meeting is noted for '+s.meeting.when+'. A reminder will be sent before it.')};
+ return{text:L(s,'Bilkul, meeting rakh lete hain. Main time note karke reminder bhi set kar dunga, taaki bhool na ho.','Of course, let us schedule the meeting. I will note the time and set a reminder so it is not missed.'),
+  ask:'meeting',q:L(s,'Aap kis din aur kis time mil sakte hain — jaise kal subah 11 baje?','Which day and time can you meet — for example, tomorrow at 11 in the morning?')};
+}
+function answer(s,t){
+ var low=t.toLowerCase();
+ if(/call mat|dobara call|not interested|interest nahi|band karo|do not call|stop calling|remove my number/.test(low)){s.doNotCall=true;s.done=true;return{final:L(s,'Samajh gaya, maafi chahta hoon. Aapko dobara call nahi aayegi. Dhanyavaad.','Understood, I apologise. You will not receive another call. Thank you.')};}
+ if(/busy|abhi time nahi|baad me baat|call later|call me later|no time/.test(low))return{text:L(s,'Koi baat nahi, aapka time keemti hai.','No problem at all, your time is valuable.'),ask:'callback',q:L(s,'Bas ye bata dijiye, team kis time call kare to sahi rahega?','Just tell me, what time would suit you for a call from our team?')};
+ if(/ai ho|robot|insaan ho|are you (an? )?ai|are you human|real person/.test(low))return{text:L(s,'Sach bolun to main SureNest ka AI assistant hoon — team ke liye aapki requirement note karta hoon, taaki aapko sahi option mile.','To be honest, I am SureNest\'s AI assistant — I note your requirement for our team so you get the right options.')};
+ if(/otp|aadhaar|aadhar|pan card|bank account|bank details/.test(low))return{text:L(s,'Ye sab main kabhi nahi poochhta, aur aapko kisi ko dena bhi nahi chahiye. Hum sirf property ki requirement note karte hain.','I never ask for any of that, and you should not share it with anyone. We only note your property requirement.')};
+ if(/sector\s*23/.test(low))return{text:L(s,'Sector 23 ke poster chal rahe hain, lekin developer, licence aur RERA paper abhi confirm nahi hai. Jab tak paper na dikhe, form ya token mat bharna — ye meri saaf salah hai.','Posters for Sector 23 are circulating, but the developer, licence and RERA papers are not confirmed yet. Please do not fill any form or pay a token until you see the papers — that is my clear advice.')};
+ if(/rate badhega|return|profit|guarantee|munafa|appreciat/.test(low))return{text:L(s,'Guarantee koi sach me nahi de sakta, main bhi nahi dunga. Location, road aur aas-paas ka vikas dekhkar faisla karo — yehi samajhdari hai.','No one can honestly guarantee returns, and I will not either. Decide by looking at the location, road and development around it — that is the wise way.')};
+ if(/stamp/.test(low))return{text:L(s,'Haryana me stamp duty shahar me aadmi ke liye 7% aur aurat ke liye 5% hai; gaon me 5% aur 3%. Registration fee zyada se zyada 50,000 rupaye plus 200 hai. Collector rate par bhi hisaab lag sakta hai, isliye registry se pehle confirm karna hoga.','In Haryana, stamp duty in urban areas is 7% for men and 5% for women; in rural areas it is 5% and 3%. The registration fee is capped at Rs 50,000 plus Rs 200. It can also be calculated on the collector rate, so please confirm before registration.')};
+ if(/ansal/.test(low))return{text:L(s,'Ansal Town Sector 19 me bada plotted township hai, licence 184 of 2007 ka hai aur 2017 me paani-sewer-road ka part completion hua tha. Poore township ka RERA number record me nahi mila, isliye main RERA ka claim nahi karunga. Possession ki likhit date team paper se confirm karegi.','Ansal Town in Sector 19 is a large plotted township, licence 184 of 2007, with part completion for water, sewerage and roads in 2017. We did not find a RERA number for the whole township in the records, so I will not claim RERA approval. Our team will confirm any possession date from the papers, in writing.')};
+ if(/pyramid/.test(low))return{text:L(s,'Pyramid Emerald Sector 22/33 side DDJAY plots hain. Ek baat saaf bolun — record me RERA validity 30 June 2026 tak thi, isliye extension paper dekhe bina booking ki salah main nahi dunga.','Pyramid Emerald near Sectors 22/33 has DDJAY plots. One clear point — the RERA validity in the record was till 30 June 2026, so I would not advise booking without seeing the extension papers.')};
+ if(/tathastu|solitaire|sector\s*22/.test(low))return{text:L(s,'Sector 22 me Tathastu aur Solitaire-22 affordable flats hain, allotment draw se hota hai. Possession ki filing date door ki hai, 2030 ke aas-paas — jaldi possession ka vaada koi kare to paper zaroor maangna.','Sector 22 has Tathastu and Solitaire-22 affordable flats, with allotment by draw. The possession filing date is far off, around 2030 — if anyone promises early possession, please ask for the papers.')};
+ if(/kosli/.test(low))return{text:L(s,'Kosli-Rewari Road main-road commercial ke liye achhi jagah hai, NH-11 aur Bypass se judti hai. Rate on request hai, team budget ke hisaab se batayegi.','Kosli-Rewari Road is a good main-road commercial location, connecting to NH-11 and the Bypass. Rates are on request; our team will share options as per your budget.')};
+ if(/aiims/.test(low))return{text:L(s,'AIIMS Majra Rewari se lagbhag 20-22 kilometre hai, 750 bed ka bada hospital hai. Kaam antim charan me bataya jata hai, lekin OPD poori chalu hone ki pakki date main nahi bolunga — date ka vaada karna sahi nahi hoga.','AIIMS Majra is about 20-22 kilometres from Rewari, a large 750-bed hospital. Work is reported to be in its final stage, but I will not promise a firm date for full OPD operations — that would not be right.')};
+ if(/master plan|45m|nayi road|road banegi|new road/.test(low))return{text:L(s,'Master Plan 2031 me Sector 17 se 28 ke beech 45 metre chaudi roads plan me hain. Dhyaan rahe — plan me hain, bani nahi hain. Isi hisaab se faisla karna.','Under Master Plan 2031, 45-metre-wide roads between Sectors 17 and 28 are in the plan. Please note — they are planned, not built yet. Decide accordingly.')};
+ if(/highway|nh-?352|pataudi/.test(low))return{text:L(s,'Gurugram-Pataudi-Rewari road ko chaar-lane karne ka project ghoshit hai, lekin poora hone ki pakki date abhi nahi hai. Main date ka jhootha vaada nahi karunga.','The Gurugram-Pataudi-Rewari road four-laning project has been announced, but there is no firm completion date yet. I will not make a false promise on the date.')};
+ if(/bypass|nh-?11/.test(low))return{text:L(s,'Rewari Bypass, NH-11 wala, lagbhag 14.4 kilometre chaar-lane chalu hai — shahar ka traffic bahar se nikalta hai. Bypass ke aas-paas ke sector isiliye mahatvapurna hain.','The Rewari Bypass on NH-11, about 14.4 kilometres of four-lane road, is operational — city traffic passes outside. That is why sectors near the bypass matter.')};
+ if(/rate|price|kitne ka|kitna padega|negotiable|discount|mehenga|mehanga|sasta|cost|how much/.test(low))
+   return{text:L(s,'Rate main andaze se nahi bolunga, galat rate chala jayega. Rate on request hai — team aapke budget ke hisaab se sahi option aur final rate table par saaf batayegi.','I will not quote a rate by guesswork, as a wrong rate would mislead you. Rates are on request — our team will share the right options for your budget and the final rate clearly, on the table.')};
+ if(/registry|jamabandi|intkal|kagaz|paper saaf|chain|title|documents? (clear|clean)/.test(low))
+   return{text:L(s,'Bilkul sahi sawal hai. Registry chain, jamabandi aur intkal dekhkar hi kuch bolna chahiye — bina kagaz dekhe "saaf hai" kehna galat hoga. Team paper check karke batayegi.','That is exactly the right question. One should speak only after seeing the registry chain, jamabandi and intkal — saying "it is clear" without papers would be wrong. Our team will check the papers and tell you.')};
+ if(/rera|licence|license|approved hai|is it approved/.test(low))
+   return{text:L(s,'RERA aur licence ka paper dekhna hi sahi tareeka hai. Main bina paper dekhe approved nahi bolunga — team aapko exact status paper ke saath batayegi.','Seeing the RERA and licence papers is the right way. I will not call anything approved without seeing the papers — our team will share the exact status with the documents.')};
+ if(/possession|kab milega|kab banega|reh sakte|when will|handover|ready to move/.test(low))
+   return{text:L(s,'Possession ki date developer ke likhit paper par hi bharosa karna chahiye, muh-zubani date par nahi. Team likhit date confirm karke degi.','A possession date should be trusted only from the developer\'s written papers, not from a verbal promise. Our team will confirm the written date for you.')};
+ if(/loan|down payment|emi|finance|home loan/.test(low))
+   return{text:L(s,'Loan bank project aur aapki income, dono dekhkar deta hai. Isliye pehle bank se pre-check, phir booking — yehi safe raasta hai.','A bank decides a loan by looking at both the project and your income. So first a bank pre-check, then booking — that is the safe route.')};
+ if(/clu/.test(low))
+   return{text:L(s,'CLU matlab kheti ki zameen ko plot ya commercial use ke liye badla gaya hai ya nahi. Dukaan ya workshop ke liye ye zaroori ho sakta hai — bina CLU ke vaada mat lena.','CLU means whether agricultural land has been converted for plot or commercial use. For a shop or workshop it can be essential — do not accept promises without CLU where it is required.')};
+ if(/road kitni|chaudi|paani|sewer|bijli|water|electricity|road width/.test(low))
+   return{text:L(s,'Road, paani, sewer, bijli — ye sab site par khud dekhna sabse sahi hai. Photo se zyada site visit kaam karta hai, team aapko site dikha degi.','Road, water, sewerage, electricity — it is best to see all this at the site yourself. A site visit tells you more than photos; our team will show you the site.')};
+ if(/sochunga|soch kar|ghar par baat|family se|think about|discuss with/.test(low))
+   return{text:L(s,'Bilkul, aaram se sochiye, koi jaldi nahi hai. Ghar par baat karke hi faisla hona chahiye.','Of course, please take your time, there is no hurry. A decision should be taken after discussing at home.')};
+ if(/whatsapp.*(bhej|send)|detail bhej|photo bhej|send.*(details|photos)/.test(low))
+   return{text:L(s,'Bilkul, team aapko WhatsApp par detail bhej degi. Hamara number hai 98020 23536, aap wahan bhi message kar sakte hain.','Of course, our team will send you the details on WhatsApp. Our number is 98020 23536; you can also message us there.')};
+ if(/meeting|milna hai|mil sakte|baithkar baat|schedule.*(meeting|visit)|book.*(meeting|visit)/.test(low))return meetingAnswer(s);
+ if(/option batao|inventory|kya hai aapke paas|koi option|suggest|dikhao option|what options|any option|show.*options/.test(low))return inventoryAnswer(s);
+ if(/site visit|dikhado|dekhna hai|visit the site|show me the site/.test(low))
+   return{text:L(s,'Bahut badhiya, site khud dekhna hi sabse sahi kadam hai. Main meeting note karke reminder set kar dunga.','Very good, seeing the site yourself is the right step. I will note the meeting and set a reminder.'),ask:'meeting',q:L(s,'Aap kis din aur kis time site dekh sakte hain?','Which day and time would suit you for a site visit?')};
+ if(/insaan se|aadmi se|gorav se|team se baat|talk to (a )?(person|human|someone|your team)/.test(low))
+   return{text:L(s,'Bilkul, team ka banda hi aapse baat karega. Main bas requirement note kar deta hoon taaki baat seedhi kaam ki ho.','Of course, a member of our team will speak with you. I just note your requirement so the conversation stays to the point.'),ask:'callback',q:L(s,'Team kis time call kare to sahi rahega?','What time would suit you for a call from our team?')};
+ if(/english|hindi/.test(low)&&/(baat|bolo|bolna|speak|talk|me|mein|please)/.test(low))
+   return{text:L(s,'Bilkul, ab main Hindi me hi baat karunga.','Of course, I will speak in English now.')};
+ return null;
+}
+function summary(s){var f=s.fields,p=[];['name','area','purpose','type','budget','size','timeline','callback','meeting'].forEach(function(k){if(f[k])p.push(k+': '+f[k]);});if(s.suggested)p.push('suggested: '+s.suggested);if(s.updatePromise)p.push('update promise: '+s.updatePromise+' me inventory dhundhkar call');return p.join(' • ');}
+function closing(s){
+ var extra='';
+ if(s.meeting)extra=s.lang==='en'?' Meeting noted for '+s.meeting.when+' — a reminder will be sent before it.':' Meeting note ho gayi — '+s.meeting.when+'. Usse pehle reminder bhi jayega.';
+ else if(s.updatePromise)extra=s.lang==='en'?' We will search inventory in '+s.updatePromise+' and call you with an update.':' Hum '+s.updatePromise+' me inventory dhundhkar aapko update call karenge.';
+ if(s.lang==='en')return 'Thank you'+(s.fields.name?', '+s.fields.name:'')+'! Noted — '+summary(s)+'.'+extra+' For anything else, please message us on WhatsApp 98020 23536.';
+ return 'Dhanyavaad'+(s.fields.name?', '+s.fields.name+' ji':'')+'! Note ho gaya — '+summary(s)+'.'+extra+' Kuch aur poochhna ho to WhatsApp 98020 23536 par message kar dijiyega.';
+}
+function reply(s,input){
+ s.turn++;var t=String(input||'').trim();detectLang(s,t);extract(s,t);
+ var a=answer(s,t);
+ if(a&&a.final)return a.final;
+ QUESTIONS.forEach(function(q){if(s.askCount[q[0]]>=2&&!has(s,q[0]))s.skipped[q[0]]=true;});
+ if(s.fields.meeting&&!s.fields.callback)s.fields.callback=s.fields.meeting;
+ var nq=nextQ(s);
+ if(!nq){s.done=true;return closing(s);}
+ var ack=ACK[s.lang][(s.turn-1)%ACK[s.lang].length];
+ var q=a&&a.q?a.q:qText(s,nq);var ask=a&&a.ask?a.ask:nq[0];s.asked[ask]=true;s.askCount[ask]=(s.askCount[ask]||0)+1;s.lastAsk=ask;
+ if(a)return a.text+' '+q;
+ return ack+' '+q;
+}
+function greeting(){return 'Namaste. This is SureNest Private Limited — hum yahan property advisory ka kaam karte hain. Agar aapke paas 2 minute ka time ho, to kya hum baat kar sakte hain? We work in property advisory — if you have 2 minutes, may we speak? Hindi ya English, jis me aap comfortable hon.';}
+/* Inventory trigger design: nayi verified inventory lead se match kare to turant call.
+   Rules: consent zaroori, do-not-call par kabhi nahi, sirf 10 AM-9 PM IST,
+   din me max 1 agent call, kill-switch OFF ho to call BLOCK (sirf ready queue).
+   Abhi kill-switch OFF hai — ye function sirf faisla deta hai, call nahi karta. */
+function evaluateInventoryTrigger(lead,inventory,now,killSwitchOn){
+ lead=lead||{};inventory=inventory||{};now=now||new Date();
+ function norm(x){return String(x||'').toLowerCase().trim();}
+ var areaMatch=!inventory.area||!lead.area||norm(lead.area).indexOf(norm(inventory.area))>=0||norm(inventory.area).indexOf(norm(lead.area))>=0;
+ var typeMatch=!inventory.type||!lead.type||norm(lead.type).indexOf(norm(inventory.type))>=0||norm(inventory.type).indexOf(norm(lead.type))>=0;
+ if(!inventory.verified)return{action:'NO_CALL',reason:'Inventory verified nahi hai — pehle paper/detail check karo.'};
+ if(!areaMatch||!typeMatch)return{action:'NO_MATCH',reason:'Lead ki requirement se inventory match nahi karti.'};
+ if(lead.doNotCall||lead.consent==='do-not-call')return{action:'NO_CALL',reason:'Do-not-call — kabhi call nahi.'};
+ if(lead.consent!=='yes')return{action:'NO_CALL',reason:'Consent nahi hai — call nahi, pehle WhatsApp par poochho.'};
+ var ist=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+ var mins=ist.getHours()*60+ist.getMinutes();
+ if(mins<600||mins>=1260)return{action:'QUEUE_NEXT_WINDOW',reason:'Call time subah 10 se raat 9 ke beech hai — agle window me queue.'};
+ if(lead.lastAgentCallDate===ist.toISOString().slice(0,10))return{action:'NO_CALL_TODAY',reason:'Aaj ek agent call ho chuki — din me max 1.'};
+ if(!killSwitchOn)return{action:'READY_BLOCKED_KILLSWITCH_OFF',reason:'Match ready hai, lekin kill-switch OFF hai — asli call nahi jayegi.'};
+ return{action:'CALL_NOW',reason:'Verified inventory match + consent + sahi time — agent turant call kare.'};
+}
+var api={newState:newState,reply:reply,greeting:greeting,summary:summary,detectLang:detectLang,evaluateInventoryTrigger:evaluateInventoryTrigger,matchInventory:matchInventory,suggestText:suggestText,inventoryAnswer:inventoryAnswer,meetingAnswer:meetingAnswer};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;root.SureNestBrain=api;
+})(typeof window!=='undefined'?window:globalThis);
 
-// Load saved agent
-var promptBox=document.getElementById('promptBox');
-promptBox.value=localStorage.getItem('surenest_agent_prompt')||DEFAULT_PROMPT;
-document.getElementById('voiceSelect').value=localStorage.getItem('surenest_agent_voice')||'hi-male';
-document.getElementById('langSelect').value=localStorage.getItem('surenest_agent_lang')||'hi-IN';
+let state=SureNestBrain.newState(inventory),saved=false,meetingSaved=false;
+function bubble(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;$('chat').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'})}
+function resetChat(){state=SureNestBrain.newState(inventory);saved=false;meetingSaved=false;$('chat').innerHTML='';bubble(SureNestBrain.greeting(),'agent')}
+function send(){const v=$('inp').value.trim();if(!v)return;$('inp').value='';bubble(v,'me');const r=SureNestBrain.reply(state,v);bubble(r,'agent');
+ if(state.meeting&&!meetingSaved){meetingSaved=true;meetings.push({name:state.fields.name||'(naam nahi)',when:state.meeting.when,kind:state.meeting.kind,reminder:state.meeting.reminder,note:SureNestBrain.summary(state)});save();render()}
+ if(state.done&&!saved){saved=true;const sum=SureNestBrain.summary(state);leads.push({name:state.fields.name||'(naam nahi)',phone:'',area:state.fields.area||'',consent:state.doNotCall?'do-not-call':'test',note:state.doNotCall?'DO NOT CALL':sum});logs.push({when:new Date().toLocaleString('en-IN'),who:state.fields.name||'Test',result:state.doNotCall?'Do not call':'Test complete: '+sum});save();render()}}
+function save(){localStorage.setItem('sn_leads',JSON.stringify(leads));localStorage.setItem('sn_logs',JSON.stringify(logs));localStorage.setItem('sn_inventory',JSON.stringify(inventory));localStorage.setItem('sn_meetings',JSON.stringify(meetings))}
+function addLead(){const p=$('qphone').value.replace(/\D/g,'').slice(-10);if(p.length!==10||!$('qname').value||!$('qconsent').value){alert('Naam, sahi 10-digit number aur consent chuno');return}
+ const ready=$('qconsent').value==='yes';leads.push({name:$('qname').value,phone:p,area:$('qarea').value,consent:$('qconsent').value,note:ready?'Call-ready (line judne par)':'Consent nahi — call nahi'});logs.push({when:new Date().toLocaleString('en-IN'),who:$('qname').value,result:'Queue me dala'});save();render();alert('Lead queue me dal gaya')}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(){$('qlist').innerHTML=leads.length?'<table><tr><th>Naam</th><th>Number</th><th>Area</th><th>Status</th></tr>'+leads.map(l=>'<tr><td>'+esc(l.name)+'</td><td>'+esc(l.phone||'—')+'</td><td>'+esc(l.area||'—')+'</td><td>'+esc(l.note)+'</td></tr>').join('')+'</table>':'<p class="small">Queue khaali hai.</p>';
+ $('loglist').innerHTML=logs.length?'<table><tr><th>Time</th><th>Kaun</th><th>Result</th></tr>'+logs.slice().reverse().map(l=>'<tr><td>'+esc(l.when)+'</td><td>'+esc(l.who)+'</td><td>'+esc(l.result)+'</td></tr>').join('')+'</table>':'<p class="small">Log khaali hai.</p>';
+ $('trainlist').innerHTML=inventory.length?inventory.map((inv,i)=>'<div class="card"><b>'+esc(inv.name)+'</b><br><span class="small">'+esc(inv.area)+' • '+esc(inv.type)+' • '+esc(inv.size||'')+' • Expectation: '+esc(inv.expectation||'—')+'<br>'+esc(inv.highlights||'')+(inv.dontSay?'<br>Na bole: '+esc(inv.dontSay):'')+'</span><button onclick="deleteTraining('+i+')" style="margin-top:8px">Hatayo</button></div>').join(''):'<p class="small">Abhi koi project nahi sikhaya. Upar form bhar do.</p>';
+ $('meetinglist').innerHTML=meetings.length?'<table><tr><th>Naam</th><th>Meeting Kab</th><th>Type</th><th>Reminder</th></tr>'+meetings.slice().reverse().map(m=>'<tr><td>'+esc(m.name)+'</td><td>'+esc(m.when)+'</td><td>'+esc(m.kind)+'</td><td>'+esc(m.reminder)+'</td></tr>').join('')+'</table>':'<p class="small">Abhi koi meeting note nahi hai. Baat test me bolo: Kal subah 11 baje meeting rakh lo</p>'}
 
-document.getElementById('saveAgentBtn').addEventListener('click',function(){
-  localStorage.setItem('surenest_agent_prompt',promptBox.value);
-  localStorage.setItem('surenest_agent_voice',document.getElementById('voiceSelect').value);
-  localStorage.setItem('surenest_agent_lang',document.getElementById('langSelect').value);
-  toast('✅ Agent save ho gaya');
-});
-document.getElementById('resetPromptBtn').addEventListener('click',function(){
-  promptBox.value=DEFAULT_PROMPT;
-  localStorage.setItem('surenest_agent_prompt',DEFAULT_PROMPT);
-  toast('Original script wapas aa gaya');
-});
-
-// Settings load/save
-var kill=document.getElementById('killSwitch');
-kill.checked=localStorage.getItem('surenest_ai_call_enabled')==='yes';
-document.getElementById('callFrom').value=localStorage.getItem('surenest_call_from')||'10:00';
-document.getElementById('callTo').value=localStorage.getItem('surenest_call_to')||'21:00';
-document.getElementById('maxCalls').value=localStorage.getItem('surenest_max_calls')||'1';
-
-document.getElementById('saveSettingsBtn').addEventListener('click',function(){
-  localStorage.setItem('surenest_ai_call_enabled',kill.checked?'yes':'no');
-  localStorage.setItem('surenest_call_from',document.getElementById('callFrom').value);
-  localStorage.setItem('surenest_call_to',document.getElementById('callTo').value);
-  localStorage.setItem('surenest_max_calls',document.getElementById('maxCalls').value);
-  toast(kill.checked?'✅ Settings save — AI calling ON (demo)':'✅ Settings save — AI calling OFF');
-});
-</script>
-</body>
-</html>
+function saveTraining(){const name=$('tname').value.trim(),area=$('tarea').value.trim();if(!name||!area){alert('Bas project ka naam aur area bhar do');return}
+ inventory.push({name:name,area:area,type:$('ttype').value,size:$('tsize').value.trim(),expectation:$('texp').value.trim(),highlights:$('thigh').value.trim(),say:$('tsay').value.trim(),dontSay:$('tdont').value.trim()});
+ save();render();resetChat();$('trainmsg').textContent='Ho gaya! Agent ne "'+name+'" seekh liya. Ab "1. Baat Test Karo" me "Koi option batao" likhkar dekho.';
+ ['tname','tarea','tsize','texp','thigh','tsay','tdont'].forEach(id=>$(id).value='');}
+function deleteTraining(i){if(!confirm('Ye project agent se hatana hai?'))return;inventory.splice(i,1);save();render();resetChat()}
+function testSuggest(){if(!inventory.length){$('suggestresult').textContent='Pehle ek project sikhao, phir test hoga.';return}
+ const inv=inventory[inventory.length-1];const s=SureNestBrain.newState(inventory);s.fields={area:inv.area,type:inv.type,purpose:/rent|lease/i.test(inv.type)?'Rent / Lease':'',budget:inv.expectation,size:inv.size};
+ const m=SureNestBrain.matchInventory(s.fields,inventory);$('suggestresult').textContent=m.length?SureNestBrain.suggestText(s,m[0]):'Match nahi mila — agent 2-3 din me inventory dhundhkar update call ka vaada karega.';}
+function exportCSV(){const csv='Name,Phone,Area,Consent,Note\n'+leads.map(l=>[l.name,l.phone,l.area,l.consent,'"'+(l.note||'').replace(/"/g,'""')+'"'].join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='surenest-lead-queue.csv';a.click()}
+function calc(){const n=+$('leads').value||0,m=+$('mins').value||0,p=$('prov').selectedIndex;const rate=[3.68,2.7,0][p],extra=[0,200,0][p];$('cost').innerHTML='<b>Lagbhag ₹'+Math.round(n*m*rate+extra).toLocaleString('en-IN')+'/mahina</b> + GST<br><span class="small">Legal 140/DLT kharcha alag. Ye estimate hai, provider rate badal sakta hai.</span>'}
+function inventoryTrigger(){const inv={area:$('invarea').value,type:$('invtype').value,verified:$('invverified').value==='yes'};const ready=leads.filter(l=>l.consent==='yes');if(!ready.length){$('invresult').textContent='Queue me consent wala lead nahi hai — pehle lead daalo.';return}const out=ready.map(l=>{const d=SureNestBrain.evaluateInventoryTrigger({area:l.area,type:'',consent:l.consent,doNotCall:l.consent==='do-not-call'},inv,new Date(),false);return l.name+': '+d.action+' — '+d.reason});$('invresult').innerHTML=out.map(esc).join('<br>');logs.push({when:new Date().toLocaleString('en-IN'),who:'Inventory trigger test',result:out.join(' | ')});save();render()}
+resetChat();render();calc();
+</script></body></html>
