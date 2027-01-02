@@ -1,242 +1,103 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta name="robots" content="noindex,nofollow">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surenest Admin Panel — Sowing Trust, Growing Wealth</title>
-<link rel="icon" href="/surenest-logo-favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/surenest-logo-new.png">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>SureNest Admin CRM</title>
 <style>
-:root{--navy:#101C2C;--navy2:#16263C;--gold:#C6A46A;--ivory:#F5F1E8;--muted:rgba(245,241,232,.72);--line:rgba(198,164,106,.35);--green:#2ECC71;--red:#E74C3C}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--navy);color:var(--ivory);min-height:100vh}
-header{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line);background:var(--navy2);position:sticky;top:0;z-index:5}
-.logo{width:52px;height:52px;object-fit:contain;border-radius:50%;background:var(--ivory);padding:5px;border:2px solid var(--gold)}
-header h1{font-family:Georgia,serif;font-size:20px}
-header .tag{color:var(--gold);font-style:italic;font-family:Georgia,serif;font-size:13px}
-.admin-badge{margin-left:auto;background:var(--gold);color:var(--navy);font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;letter-spacing:1px}
-nav{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;background:var(--navy2);border-bottom:1px solid var(--line);position:sticky;top:85px;z-index:5}
-nav button{flex:1;min-width:84px;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ivory);font-size:14px;font-weight:700;cursor:pointer}
-nav button.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-main{max-width:820px;margin:0 auto;padding:18px 16px 40px}
-section{display:none}section.active{display:block}
-.card{background:rgba(245,241,232,.06);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
-.card h2{font-family:Georgia,serif;font-size:20px;margin-bottom:8px}
-.card h3{font-family:Georgia,serif;font-size:17px;margin:14px 0 8px;color:var(--gold)}
-.card p,.card li{font-size:15px;line-height:1.65;color:var(--muted)}
-.card ul{padding-left:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.stat{background:rgba(245,241,232,.06);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
-.stat .num{font-family:Georgia,serif;font-size:34px;color:var(--gold);font-weight:700}
-.stat .lbl{font-size:13px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.6px}
-.badge{display:inline-block;background:var(--green);color:#062b16;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
-.badge.wait{background:var(--gold);color:var(--navy)}
-label{display:block;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
-input{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(245,241,232,.35);background:rgba(16,28,44,.7);color:var(--ivory);font-size:16px}
-.btn{display:inline-block;width:100%;text-align:center;padding:15px;border:none;border-radius:13px;background:var(--gold);color:var(--navy);font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;margin-top:14px}
-.btn.secondary{background:transparent;color:var(--gold);border:2px solid var(--gold)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.note{border-left:4px solid var(--gold);background:rgba(198,164,106,.12);padding:12px 14px;border-radius:0 12px 12px 0;margin-top:14px;font-size:14px;line-height:1.6;color:var(--muted)}
-.activity li{margin-bottom:10px}
-.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.switch input{width:26px;height:26px;accent-color:var(--gold)}
-#lockScreen{position:fixed;inset:0;background:var(--navy);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
-.lock-box{width:100%;max-width:380px;text-align:center;background:var(--navy2);border:1px solid var(--line);border-radius:22px;padding:30px 24px}
-.lock-box img{width:84px;height:84px;object-fit:contain;border-radius:50%;background:var(--ivory);padding:8px;border:2px solid var(--gold)}
-.lock-box h2{font-family:Georgia,serif;margin:16px 0 6px}
-.lock-box p{color:var(--muted);font-size:14px;line-height:1.6}
-#pinInput{text-align:center;font-size:28px;letter-spacing:12px;margin-top:18px}
-#pinError{color:var(--red);font-weight:700;min-height:22px;margin-top:10px;font-size:14px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--gold);color:var(--navy);font-weight:800;padding:14px 20px;border-radius:999px;transition:.25s;z-index:60;max-width:92vw;text-align:center}
-#toast.show{transform:translateX(-50%) translateY(0)}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34px;line-height:1.7}
-</style>
-</head>
-<body>
+:root{--ivory:#FAF7F0;--green:#0B3D2E;--gold:#A9853F;--sage:#E9EFE6;--ink:#20302A;--muted:#68766E;--line:#DDD6C6;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:480px;margin:auto;padding:18px 16px 96px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:Georgia,serif;letter-spacing:.16em;color:var(--green);font-weight:700}.logo small{display:block;letter-spacing:.28em;font-size:9px;color:var(--gold);margin-top:3px}
+.badge{border:1px solid var(--gold);color:var(--green);border-radius:999px;padding:7px 10px;font-size:11px;font-weight:700;background:#fff}
+h1{font-family:Georgia,serif;font-weight:500;color:var(--green);font-size:34px;line-height:1.05;margin:24px 0 8px}.sub{color:var(--muted);line-height:1.5;margin:0 0 18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 10px 30px rgba(11,61,46,.06)}
+.lock{display:flex;gap:12px}.lockicon{width:44px;height:44px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.card h2{font-size:17px;margin:2px 0 6px;color:var(--green)}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}.stat b{display:block;font-size:20px;color:var(--green)}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 10px}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--green);border-radius:999px;padding:10px 14px;font-weight:700}.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}label{display:block;font-size:12px;font-weight:700;color:var(--green);margin:13px 0 6px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:#FFFEFA;padding:13px;font:inherit;color:var(--ink)}textarea{min-height:76px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{width:100%;border:0;border-radius:999px;background:var(--green);color:#fff;padding:15px;font-weight:800;margin-top:16px}.btn.gold{background:var(--gold)}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #EEE7D8}.row:last-child{border:0}
+.row b{color:var(--green);font-size:14px}.row small{display:block;color:var(--muted);margin-top:3px;line-height:1.4}.pill{font-size:11px;font-weight:800;border-radius:999px;padding:6px 9px;background:var(--sage);color:var(--green);white-space:nowrap}
+.status{width:auto;padding:8px 28px 8px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(448px,calc(100% - 24px));background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px;box-shadow:0 14px 36px rgba(11,61,46,.14)}
+.bottom button{border:0;background:transparent;padding:9px 2px;color:var(--muted);font-weight:700;font-size:11px}.bottom button.active{color:var(--green)}
+.toast{display:none;background:var(--green);color:#fff;border-radius:14px;padding:12px;margin-top:12px;font-size:13px}
 
-<div id="lockScreen">
-  <div class="lock-box">
-    <img src="/surenest-logo-new.png" alt="Surenest Private Limited logo">
-    <h2>Surenest Admin</h2>
-    <p>Ye sirf Gorav ke liye hai.<br>Apna 4-digit PIN daalo.</p>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
-    <div id="pinError"></div>
-    <button class="btn" id="unlockBtn">Unlock Admin</button>
-    <p style="margin-top:14px;font-size:12px">Note: ye front-end lock hai. Asli security server login se aayegi jab system live hoga.</p>
-  </div>
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.error{display:none;background:#FFF3F3;border:1px solid #E5B4B4;color:#7A1F1F;border-radius:14px;padding:12px;margin-top:12px;font-size:13px;line-height:1.5}
+.hint{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
+@media(max-width:360px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}h1{font-size:30px}}
+</style></head><body><main class="wrap">
+<div class="top"><div class="logo">SURENEST<small>PRIVATE LIMITED</small></div><div class="badge">PREVIEW ONLY</div></div>
+<h1>Admin &amp; CRM</h1><p class="sub">Phone se listing, naksha, photo, circle rate aur enquiries — ek saaf jagah.</p>
+
+<section class="card lock"><div class="lockicon">🔒</div><div><h2>Secure login — backend se</h2><p>Password ya key is page ke code me nahi hogi. Login, session aur permission server par check honge. Ye preview hai, asli login abhi chalu nahi.</p></div></section>
+
+<div class="stats"><div class="stat"><b>—</b><span>New</span></div><div class="stat"><b>—</b><span>Called</span></div><div class="stat"><b>—</b><span>Visit</span></div><div class="stat"><b>—</b><span>Closed</span></div></div>
+
+<div class="tabs" role="tablist" aria-label="Admin sections">
+<button type="button" class="tab active" data-panel="enquiries" aria-controls="enquiries">Enquiries</button><button type="button" class="tab" data-panel="listing" aria-controls="listing">Listing</button>
+<button type="button" class="tab" data-panel="media" aria-controls="media">Naksha / Photo</button><button type="button" class="tab" data-panel="circle" aria-controls="circle">Circle Rate</button>
 </div>
 
-<header>
-  <img class="logo" src="/surenest-logo-new.png" alt="Surenest Private Limited logo">
-  <div>
-    <h1>Surenest Admin Panel</h1>
-    <div class="tag">Sowing Trust, Growing Wealth</div>
-  </div>
-  <span class="admin-badge">ADMIN</span>
-</header>
+<section id="enquiries" class="panel active card"><h2>Enquiries</h2><p>Website form wali enquiry yaha aayegi. Status badalte hi CRM update hoga.</p>
+<div class="row"><div><b>Demo enquiry</b><small>Naam, mobile, area, budget, requirement<br>Asli data login ke baad dikhega</small></div>
+<select class="status" aria-label="Status"><option>New</option><option>Called</option><option>Visit</option><option>Closed</option></select></div>
+<div class="row"><div><b>Follow-up date</b><small>Kal call / visit reminder</small></div><input type="date" id="followup" aria-label="Follow-up date" style="width:auto;padding:9px 10px;border-radius:999px"></div>
+<div class="error" role="alert"></div><button type="button" class="btn" onclick="saveEnquiry()">Status save — demo</button><div class="toast" aria-live="polite">Preview demo hai. Asli CRM me kuch save nahi hua.</div></section>
 
-<nav>
-  <button class="active" data-tab="dashboard">Dashboard</button>
-  <button data-tab="leads">Leads</button>
-  <button data-tab="agent">Agent</button>
-  <button data-tab="developers">Developers</button>
-  <button data-tab="settings">Settings</button>
-</nav>
+<section id="listing" class="panel card"><h2>Listing add / edit</h2><p>Jo verified hai wahi bharna hai. Rate khaali ho to website par “Rate on request”.</p>
+<div class="grid"><div><label for="city">City *</label><input id="city" required placeholder="Rewari"></div><div><label for="sector">Sector / Colony</label><input id="sector" placeholder="Sector / area"></div></div>
+<label for="project">Project name *</label><input id="project" required placeholder="Project ka naam">
+<div class="grid"><div><label for="type">Type</label><select id="type"><option>Plot</option><option>Flat</option><option>Shop</option><option>Lease</option></select></div>
+<div><label for="deal">Sale / Rent</label><select id="deal"><option>Sale</option><option>Rent</option><option>Lease</option></select></div></div>
+<div class="grid"><div><label for="size">Size</label><input id="size" placeholder="Verified size"></div><div><label for="rate">Rate</label><input id="rate" placeholder="Rate on request"></div></div>
+<label for="rera">RERA / Licence</label><input id="rera" placeholder="Paper par jo hai wahi">
+<label for="verified">Last verified</label><input id="verified" type="date"><label for="notes">Notes</label><textarea id="notes" placeholder="Sirf verified jaankari"></textarea>
+<p class="hint">* Zaroori hai. Rate khaali chhodo to “Rate on request” dikhega.</p><div class="error" role="alert"></div><button type="button" class="btn" onclick="saveListing()">Listing save — demo</button><div class="toast" aria-live="polite">Preview demo hai. Website par kuch publish nahi hua.</div></section>
 
-<main>
-<section id="dashboard" class="active">
-  <div class="grid">
-    <div class="stat"><div class="num">1</div><div class="lbl">Total Leads</div></div>
-    <div class="stat"><div class="num">0</div><div class="lbl">🔥 Hot Leads</div></div>
-    <div class="stat"><div class="num">1</div><div class="lbl">Calls Done</div></div>
-    <div class="stat"><div class="num">26</div><div class="lbl">Developers</div></div>
-    <div class="stat"><div class="num">0</div><div class="lbl">Follow-up Due</div></div>
-    <div class="stat"><div class="num">₹0</div><div class="lbl">Call Kharcha</div></div>
-  </div>
-  <div class="card">
-    <h2>Recent Activity</h2>
-    <ul class="activity">
-      <li><strong>27 Dec 2026, 7:34 PM</strong> — AI agent test call Gorav ke number par, 2 min 26 sec, Completed, ₹0.</li>
-      <li><strong>27 Dec 2026</strong> — Website lead system live + TEST lead CRM me verify (hot, Ansal Town match).</li>
-      <li><strong>27 Dec 2026</strong> — Website WhatsApp bada card (og-share) live.</li>
-      <li><strong>27 Dec 2026</strong> — Developer list taiyaar, 26 developer. Kisi ko bheja nahi.</li>
-      <li><strong>27 Dec 2026</strong> — Follow-up reminder 8:30 AM report me jud gaya.</li>
-    </ul>
-    <div class="note">Numbers abhi haath se update hain (27 Dec 2026 tak). Asli lead aate hi CRM se gin kar yahan badlenge — jhootha number nahi dikhayenge.</div>
-  </div>
-</section>
+<section id="media" class="panel card"><h2>Naksha / Photo</h2><p>Sirf apni ya permission wali file. Kisi site ka map/photo copy nahi.</p>
+<label for="mapfile">Naksha file</label><input id="mapfile" type="file" accept=".pdf,image/*">
+<label for="photofile">Property photo</label><input id="photofile" type="file" accept="image/*">
+<label for="filesource">File ka source *</label><input id="filesource" required placeholder="Apni file / official source">
+<p class="hint">Ek file zyada se zyada 10 MB. Source likhna zaroori hai.</p><div class="error" role="alert"></div><button type="button" class="btn gold" onclick="saveMedia()">Upload — demo</button><div class="toast" aria-live="polite">Preview demo hai. Koi file upload nahi hui.</div></section>
 
-<section id="leads">
-  <div class="card">
-    <h2>Leads <span class="badge">LIVE</span></h2>
-    <p>Website form → CRM entry + Gorav ko email alert → hot lead par 🔥. WhatsApp flow pehle jaisa hi hai.</p>
-    <a class="btn" href="https://docs.google.com/spreadsheets/d/1P3p_LkuQLy7NN9ehxKSKclaRzP4iDDqJVcSkz0khdiw" target="_blank" rel="noopener">CRM Sheet Kholo</a>
-    <h3>Follow-up Reminder</h3>
-    <p>Roz subah <strong>8:30 AM</strong> report me aaj ke follow-up aayenge — naam, number, ready WhatsApp draft ke saath. Customer ko kuch apne aap nahi bheja jayega.</p>
-    <h3>Abhi ki sthiti</h3>
-    <ul>
-      <li>Kal (28 Dec) koi follow-up due nahi hai.</li>
-      <li>Nayi enquiry aate hi email alert aayega.</li>
-    </ul>
-  </div>
-</section>
+<section id="circle" class="panel card"><h2>Circle rate</h2><p>Sirf official value, source aur date ke saath. Bina source rate publish nahi hoga.</p>
+<div class="grid"><div><label for="carea">Area *</label><input id="carea" required placeholder="Sector / colony"></div><div><label for="crate">Rate *</label><input id="crate" required placeholder="Official rate"></div></div>
+<label for="csource">Official source *</label><input id="csource" required placeholder="Document / department ka naam">
+<label for="cdate">Source date *</label><input id="cdate" required type="date">
+<div class="error" role="alert"></div><button type="button" class="btn" onclick="saveCircle()">Circle rate save — demo</button><div class="toast" aria-live="polite">Preview demo hai. Koi rate save/publish nahi hua.</div></section>
 
-<section id="agent">
-  <div class="card">
-    <h2>AI Calling Agent <span class="badge">LIVE</span></h2>
-    <p>SureNest AI Calling Agent v1 — Hindi awaaz, sirf requirement note karta hai. Rate, RERA, possession kabhi nahi bolta.</p>
-    <div class="switch"><span><strong>Agent Kill-Switch</strong><br><small style="color:var(--muted)">ON = lead par call chalu (phone line judne ke baad)</small></span><input type="checkbox" id="killSwitch"></div>
-    <div class="switch"><span><strong>Call Time</strong></span><span>10:00 AM – 9:00 PM</span></div>
-    <div class="switch"><span><strong>Ek number par</strong></span><span>Din me max 1 call</span></div>
-    <a class="btn" href="studio.html">Agent Studio Kholo</a>
-    <a class="btn secondary" href="ai-advisor.html">Web Agent Test Karo (Free)</a>
-    <div class="note">Phone par asli call ke liye telephony line lagegi — Bolna top-up ₹929 + GST ya apna system ~₹740/mahina. Bina Gorav ki haan ke paisa nahi lagega. Kill-switch abhi demo hai, is browser me save hota hai.</div>
-  </div>
-</section>
-
-<section id="developers">
-  <div class="card">
-    <h2>Developers — 26 <span class="badge wait">APPROVAL BAKI</span></h2>
-    <ul>
-      <li><strong>Tier A (12)</strong> — jin projects par already kaam hai: Signature Global, Ganga, Tathastu, M2K, Pyramid, Solitaire-22, Galaxy, Ansal, Parsvnath, Ashadeep, WAL, Vardhman.</li>
-      <li><strong>Tier B (8)</strong> — naye local: Azumi, AMD Estates, Krish Group, Terra, Ashiana, Avalon, Eldeco, Raheja.</li>
-      <li><strong>Tier C (6)</strong> — Gurugram CP route: Krisumi, Experion, ROF, Elan, AIPL, Adani Realty.</li>
-    </ul>
-    <h3>Pehla batch (sujhaav, 6)</h3>
-    <p>Ganga + Tathastu, Signature Global, Azumi, AMD Estates, Krisumi, Krish Group.</p>
-    <h3>Email draft sthiti</h3>
-    <p>Jio-style professional draft taiyaar hai. <strong>Gorav ka change detail baki hai</strong> — change milte hi draft badlega, phir list + draft dikha kar approval, phir test mail, phir chhota batch.</p>
-    <button class="btn" disabled>Developer ko Email Bhejo (Approval ke baad)</button>
-    <div class="note">Ye button jaan-boojh kar band hai. Bina Gorav ki haan ke kisi developer ko kuch nahi jayega.</div>
-  </div>
-</section>
-
-<section id="settings">
-  <div class="card">
-    <h2>Settings</h2>
-    <label for="waNumber">WhatsApp Number</label>
-    <input id="waNumber" type="tel" value="98020 23536">
-    <label for="alertEmail">Email Alert Address</label>
-    <input id="alertEmail" type="email" value="support@surenest.in">
-    <button class="btn" id="saveSettingsBtn">Settings Save Karo</button>
-    <h3>PIN Badlo</h3>
-    <label for="newPin">Naya 4-Digit PIN</label>
-    <input id="newPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
-    <button class="btn secondary" id="changePinBtn">PIN Change Karo</button>
-    <button class="btn secondary" id="lockBtn">Admin Lock Karo</button>
-    <h3>Kharcha (saaf hisaab)</h3>
-    <ul>
-      <li>Web agent: <strong>₹0</strong> (free)</li>
-      <li>Bolna phone call: top-up <strong>₹929 + GST</strong>, phir ~₹3.68/min</li>
-      <li>Apna system: ~<strong>₹740/mahina</strong> (100 lead × 2 min), KYC lagegi</li>
-    </ul>
-    <h3>TRAI Rules (short)</h3>
-    <ul>
-      <li>Sirf enquiry karne walo ko call, cold list kabhi nahi</li>
-      <li>Call time 10 AM – 9 PM, do-not-call ka samman</li>
-      <li>AI call declare karni hoti hai, promotional ke liye 140-series</li>
-    </ul>
-    <div class="note">Settings is browser me save hoti hain (demo). Server live hone par ye asli account settings banengi.</div>
-  </div>
-</section>
+<section class="card"><h2>Asli CRM</h2><p>Enquiry ka asli data Google Sheets CRM me hai. Login Google account se hoga.</p>
+<p style="margin-top:12px"><a href="https://docs.google.com/spreadsheets/d/1P3p_LkuQLy7NN9ehxKSKclaRzP4iDDqJVcSkz0khdiw" target="_blank" rel="noopener" style="color:var(--green);font-weight:800">CRM Sheet kholo →</a></p>
+<p style="margin-top:8px"><a href="studio.html" style="color:var(--green);font-weight:800">AI Agent Studio →</a></p></section>
+<section class="card"><h2>Security niyam</h2><p>• Password/key frontend me nahi<br>• Har save par login + permission check<br>• Kaun ne kya badla — audit log<br>• Delete se pehle confirm, backup rakha jayega<br>• Admin page search engine me nahi (noindex)</p></section>
 </main>
-
-<footer>Surenest Private Limited • surenest.in • WhatsApp 98020 23536<br>Admin Panel — sirf Gorav ke liye</footer>
-<div id="toast"></div>
-
+<nav class="bottom"><button type="button" class="active" data-panel="enquiries" aria-controls="enquiries">Enquiries</button><button type="button" data-panel="listing" aria-controls="listing">Listing</button><button type="button" data-panel="media" aria-controls="media">Files</button><button type="button" data-panel="circle" aria-controls="circle">Rates</button></nav>
 <script>
-function hashPin(pin){var h=0;for(var i=0;i<pin.length;i++){h=((h<<5)-h+pin.charCodeAt(i))|0;}return 'sn'+h;}
-var DEFAULT_PIN_HASH=hashPin('1234');
-function savedPinHash(){return localStorage.getItem('sn_admin_pin_hash')||DEFAULT_PIN_HASH;}
-function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
-function unlock(){
-  var pin=document.getElementById('pinInput').value.trim();
-  if(hashPin(pin)===savedPinHash()){
-    sessionStorage.setItem('sn_admin_unlocked','yes');
-    document.getElementById('lockScreen').style.display='none';
-    toast('Welcome Gorav 🙏');
-  }else{
-    document.getElementById('pinError').textContent='Galat PIN hai, dobara try karo.';
-    document.getElementById('pinInput').value='';
-  }
-}
-document.getElementById('unlockBtn').addEventListener('click',unlock);
-document.getElementById('pinInput').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
-if(sessionStorage.getItem('sn_admin_unlocked')==='yes'){document.getElementById('lockScreen').style.display='none';}
-document.getElementById('lockBtn').addEventListener('click',function(){
-  sessionStorage.removeItem('sn_admin_unlocked');
-  document.getElementById('lockScreen').style.display='flex';
-  document.getElementById('pinInput').value='';
-});
-var tabs=document.querySelectorAll('nav button');
-tabs.forEach(function(btn){btn.addEventListener('click',function(){
-  tabs.forEach(function(b){b.classList.remove('active');});
-  btn.classList.add('active');
-  document.querySelectorAll('main section').forEach(function(s){s.classList.remove('active');});
-  document.getElementById(btn.dataset.tab).classList.add('active');
-  window.scrollTo(0,0);
-});});
-var kill=document.getElementById('killSwitch');
-kill.checked=localStorage.getItem('sn_kill_switch')==='on';
-kill.addEventListener('change',function(){
-  localStorage.setItem('sn_kill_switch',kill.checked?'on':'off');
-  toast(kill.checked?'Kill-switch ON (demo)':'Kill-switch OFF (demo)');
-});
-var wa=document.getElementById('waNumber'),em=document.getElementById('alertEmail');
-if(localStorage.getItem('sn_wa'))wa.value=localStorage.getItem('sn_wa');
-if(localStorage.getItem('sn_email'))em.value=localStorage.getItem('sn_email');
-document.getElementById('saveSettingsBtn').addEventListener('click',function(){
-  localStorage.setItem('sn_wa',wa.value.trim());
-  localStorage.setItem('sn_email',em.value.trim());
-  toast('Settings save ho gayi ✅');
-});
-document.getElementById('changePinBtn').addEventListener('click',function(){
-  var p=document.getElementById('newPin').value.trim();
-  if(!/^\d{4}$/.test(p)){toast('PIN sirf 4 digit ka rakho');return;}
-  localStorage.setItem('sn_admin_pin_hash',hashPin(p));
-  document.getElementById('newPin').value='';
-  toast('PIN badal gaya ✅ Yaad rakhna');
-});
-</script>
-</body>
-</html>
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+document.querySelectorAll('[data-panel]').forEach(b=>b.classList.toggle('active',b.dataset.panel===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.panel)));
+function showMsg(panel,ok,text){const t=panel.querySelector('.toast'),e=panel.querySelector('.error');
+ if(t){t.style.display=ok?'block':'none';if(ok)t.textContent=text}
+ if(e){e.style.display=ok?'none':'block';if(!ok)e.textContent=text}}
+function val(id){const el=document.getElementById(id);return el?el.value.trim():''}
+function future(id){const v=val(id);if(!v)return false;const d=new Date(v+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return d>n}
+function saveEnquiry(){const p=document.getElementById('enquiries');
+ if(future('followup')===false&&val('followup')){/* past date allowed as overdue, no block */}
+ showMsg(p,true,'Preview demo hai. Asli CRM me kuch save nahi hua.')}
+function saveListing(){const p=document.getElementById('listing');
+ if(!val('city')||!val('project'))return showMsg(p,false,'City aur Project name bharna zaroori hai.');
+ if(future('verified'))return showMsg(p,false,'Last verified ki date aaj se aage nahi ho sakti.');
+ showMsg(p,true,'Preview demo hai. Website par kuch publish nahi hua.')}
+function saveMedia(){const p=document.getElementById('media');
+ const files=['mapfile','photofile'].map(id=>document.getElementById(id).files[0]).filter(Boolean);
+ if(!files.length)return showMsg(p,false,'Pehle ek file chunein.');
+ if(files.some(f=>f.size>10*1024*1024))return showMsg(p,false,'File 10 MB se badi hai. Chhoti file chunein.');
+ if(!val('filesource'))return showMsg(p,false,'File ka source likhna zaroori hai.');
+ showMsg(p,true,'Preview demo hai. Koi file upload nahi hui.')}
+function saveCircle(){const p=document.getElementById('circle');
+ if(!val('carea')||!val('crate')||!val('csource')||!val('cdate'))return showMsg(p,false,'Area, rate, official source aur source date — chaaron zaroori hain.');
+ if(future('cdate'))return showMsg(p,false,'Source date aaj se aage nahi ho sakti.');
+ showMsg(p,true,'Preview demo hai. Koi rate save/publish nahi hua.')}
+</script></body></html>
