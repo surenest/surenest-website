@@ -1,5 +1,5 @@
 /* SureNest PWA service worker - offline support, no private pages cached */
-var CACHE = 'surenest-pwa-v7-phase1fix';
+var CACHE = 'surenest-pwa-v8-phase2';
 var CORE = ['/', '/offline.html', '/manifest.webmanifest', '/surenest-favicon.png', '/icon.svg'];
 var SKIP = ['/admin.html', '/studio.html', '/ai-advisor.html'];
 
