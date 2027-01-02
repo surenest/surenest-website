@@ -10,4 +10,6 @@ Disallow: /mail-3-azumi.html
 Disallow: /mail-4-amd.html
 Disallow: /mail-5-krisumi.html
 Disallow: /mail-6-krish.html
+Disallow: /index-backup-2027-01-02.html
+Disallow: /index-backup-2027-01-02-before-modern-option1.html
 Sitemap: https://surenest.in/sitemap.xml
