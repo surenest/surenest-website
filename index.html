@@ -37,6 +37,21 @@ h1{font-size:clamp(36px,7.4vw,58px);font-weight:600;letter-spacing:.012em;line-h
 .row b{font-family:"Cormorant Garamond",serif;font-size:29px;font-weight:600;letter-spacing:.02em;color:#1C3D2E}
 .row span{color:#6b7a6f;font-size:13px;letter-spacing:.05em;display:block;margin-top:3px}
 .row .arr{color:#D3B56C;font-size:26px}
+.news{margin-top:52px}
+.news-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.news-head .eyebrow{text-align:left}
+.news-head h2{font-size:36px;margin:6px 0 0;line-height:1.1}
+.news-all{color:#1C3D2E;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #D3B56C;padding-bottom:3px;white-space:nowrap}
+.news-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.news-track::-webkit-scrollbar{display:none}
+.ncard{flex:0 0 min(82vw,340px);scroll-snap-align:start;background:#fff;border:1px solid #D9D6CC;border-radius:16px;overflow:hidden;text-decoration:none;color:#17231D;box-shadow:0 10px 26px rgba(28,61,46,.07)}
+.ncard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#F3EFE3}
+.nbody{padding:18px 18px 20px}
+.ntag{color:#9a7f3f;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
+.ncard h3{font-family:"Cormorant Garamond",Georgia,serif;color:#1C3D2E;font-size:23px;line-height:1.22;font-weight:600;margin:0 0 10px}
+.nmeta{color:#6b7a6f;font-size:12px;margin:0}
+.news-nav{display:flex;gap:10px;justify-content:center;margin-top:2px}
+.news-nav button{width:40px;height:40px;border-radius:50%;border:1px solid #D9D6CC;background:#fff;color:#1C3D2E;font-size:18px;cursor:pointer}
 .about{text-align:center;padding:44px 10px 0;color:#4b5a51;line-height:1.7}
 .about h2{font-size:36px;margin:0 0 10px}
 footer{border-top:1px solid #D9D6CC;text-align:center;padding:28px 20px;color:#6b7a6f;font-size:13px;line-height:1.8}
@@ -73,6 +88,18 @@ input.err,select.err{border-color:#b3261e;outline:1px solid #b3261e}
 <button class="row" data-open="Flat"><span><b>Flat</b><span>Premium flats &amp; homes</span></span><span class="arr">→</span></button>
 <button class="row" data-open="Shop"><span><b>Shop</b><span>Shops &amp; commercial spaces</span></span><span class="arr">→</span></button>
 <button class="row" data-open="Lease"><span><b>Lease</b><span>Land &amp; property on lease</span></span><span class="arr">→</span></button>
+</section>
+<section class="news" aria-label="Property News">
+<div class="news-head"><div><p class="eyebrow">Property News</p><h2>Latest updates</h2></div><a class="news-all" href="https://surenest.in/news.html">All News →</a></div>
+<div class="news-track" id="newsTrack" data-updated="2 Jan 2027">
+<a class="ncard" href="https://surenest.in/news/gurugram-mcg-4-properties-seal-property-tax.html"><img src="/news-posters/poster-1.svg?v=20270102-real" alt="" loading="lazy" decoding="async"><div class="nbody"><p class="ntag">Gurugram · Property Tax</p><h3>Property tax na dene par MCG ne 4 properties seal ki — dues ₹1.23 crore se zyada</h3><p class="nmeta">1 Jan 2027 · The Week (PTI)</p></div></a>
+<a class="ncard" href="https://surenest.in/news/gurugram-sector-57-builder-blacklist.html"><img src="/news-posters/poster-2.svg?v=20270102-real" alt="" loading="lazy" decoding="async"><div class="nbody"><p class="ntag">Gurugram · Buyer Alert</p><h3>Sector-57 builder company blacklist — in companiyon se lenden na karne ki salah</h3><p class="nmeta">1 Jan 2027 · Dainik Tribune</p></div></a>
+<a class="ncard" href="https://surenest.in/news/rewari-ayush-college-panchayat-zameen-lease.html"><img src="/news-posters/poster-3.svg?v=20270102-real" alt="" loading="lazy" decoding="async"><div class="nbody"><p class="ntag">Rewari · AYUSH College</p><h3>Rewari AYUSH college ke liye panchayat zameen ki lease manzoor — Bhagwanpur me 8 acre se zyada zameen</h3><p class="nmeta">31 Dec 2026 · The Tribune</p></div></a>
+<a class="ncard" href="https://surenest.in/news/gurugram-metro-ped-niyam-high-court.html"><img src="/news-posters/poster-4.svg?v=20270102-real" alt="" loading="lazy" decoding="async"><div class="nbody"><p class="ntag">Gurugram · Metro</p><h3>Gurugram Metro par ped-kaatne ke sakht niyam ka asar pad sakta hai — GMRL High Court se rahat maangne ki taiyaari me</h3><p class="nmeta">31 Dec 2026 · Magicbricks</p></div></a>
+<a class="ncard" href="https://surenest.in/news/delhi-mumbai-expressway-contractor-ban-high-court.html"><img src="/news-posters/poster-5.svg?v=20270102-real" alt="" loading="lazy" decoding="async"><div class="nbody"><p class="ntag">Delhi-Mumbai Expressway</p><h3>Delhi-Mumbai Expressway: do contractors par 2 saal ke ban ko Delhi High Court ne barkarar rakha</h3><p class="nmeta">31 Dec 2026 · The Tribune</p></div></a>
+<a class="ncard" href="https://surenest.in/news/rewari-aiims-rob-tender-rrts.html"><img src="/news-posters/poster-6.svg?v=20270102-real" alt="" loading="lazy" decoding="async"><div class="nbody"><p class="ntag">Rewari · AIIMS / RRTS</p><h3>Rewari AIIMS ROB tender me koi agency nahi aayi — Delhi-Bawal RRTS ko Cabinet me laane ki maang uthi</h3><p class="nmeta">30 Dec 2026 · Amar Ujala</p></div></a>
+</div>
+<div class="news-nav"><button type="button" id="newsPrev" aria-label="Previous news">←</button><button type="button" id="newsNext" aria-label="Next news">→</button></div>
 </section>
 <section class="about"><h2>Private real estate advisory</h2>
 <p>SureNest Private Limited helps buyers and investors across Rewari, Dharuhera, Bawal, Gurugram and Bhiwadi — verified details first, rate on request, and guidance from enquiry to registry.</p></section>
@@ -132,4 +159,22 @@ window.open('https://wa.me/919802023536?text='+encodeURIComponent(lines.join('\n
 msg.style.color='#1C3D2E';msg.textContent='Thank you. Your enquiry is being sent.';
 });
 })();
-</script></body></html>
+</script><script>
+(function(){var track=document.getElementById('newsTrack');if(!track)return;
+function step(dir){var c=track.querySelector('.ncard');track.scrollBy({left:dir*((c?c.offsetWidth:320)+16),behavior:'smooth'});}
+document.getElementById('newsPrev').addEventListener('click',function(){step(-1);});
+document.getElementById('newsNext').addEventListener('click',function(){step(1);});
+fetch('/news.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+ if(!d||!d.items||!d.items.length||d.updated===track.getAttribute('data-updated'))return;
+ track.innerHTML=d.items.map(function(it){
+  var a=document.createElement('a');a.className='ncard';a.href='https://surenest.in/news.html';
+  var img=document.createElement('img');img.src=it.poster||'';img.alt='';img.loading='lazy';img.decoding='async';a.appendChild(img);
+  var b=document.createElement('div');b.className='nbody';
+  var t=document.createElement('p');t.className='ntag';t.textContent=it.tag||'';b.appendChild(t);
+  var hd=document.createElement('h3');hd.textContent=it.headline||'';b.appendChild(hd);
+  var m=document.createElement('p');m.className='nmeta';m.textContent=(it.date||'')+' · '+(it.source||'');b.appendChild(m);
+  a.appendChild(b);return a.outerHTML;}).join('');
+}).catch(function(){});
+})();
+</script>
+</body></html>
