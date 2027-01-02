@@ -1,13 +1,31 @@
 {
- "updated": "1 Jan 2027",
+ "updated": "2 Jan 2027",
  "note": "Sirf taaza updated khabrein (pichhle kuch din). Purani khabar nahi lagayi jati. Har khabar date aur source ke saath.",
  "items": [
+  {
+   "date": "1 Jan 2027",
+   "tag": "Gurugram · Property Tax",
+   "headline": "Property tax na dene par MCG ne 4 properties seal ki — dues ₹1.23 crore se zyada",
+   "detail": "Municipal Corporation Gurugram ne 1 January ko Sector-68, Sector-69 (Badshahpur), Nirvana Country (Sector-71) aur Uppal Southend ki 4 properties seal ki; kul bakaaya property tax ₹1.23 crore se zyada hai aur malikon ko 5 October aur 15 December ko notice diye gaye the. Seekh: resale property lete waqt sirf registry nahi, property tax bakaaya aur municipal dues ki receipt bhi seller se maangein — bakaaya property seal tak ho sakti hai.",
+   "poster": "/news-posters/poster-1.svg?v=20270102-real",
+   "source": "The Week (PTI)",
+   "url": "https://www.theweek.in/wire-updates/national/2027/01/01/gurugram-civic-body-seals-4-properties-worth-rs-1-23-crore-over-tax-violations.html"
+  },
+  {
+   "date": "1 Jan 2027",
+   "tag": "Gurugram · Buyer Alert",
+   "headline": "Sector-57 builder company blacklist — in companiyon se lenden na karne ki salah",
+   "detail": "Nagar evam Gram Aayojana Vibhag (DTCP) ne 31 December 2026 ke public notice me Sector-57 me 20 acre group housing licence wali AEZ Infratech (ab ADTV Communication), uske nideshakon aur 13 sahyogi companiyon ko blacklist kiya hai aur aam logon ko inse kharid-bikri ya koi lenden na karne ki salah di hai. Seekh: kisi bhi builder se booking se pehle licence number, company ka purana naam aur DTCP/HRERA blacklist suchi zaroor check karein.",
+   "poster": "/news-posters/poster-2.svg?v=20270102-real",
+   "source": "Dainik Tribune",
+   "url": "https://www.dainiktribuneonline.com/news/haryana/government-takes-major-action-against-builder-in-gurugram-alerts-common-people-too/"
+  },
   {
    "date": "31 Dec 2026",
    "tag": "Rewari · AYUSH College",
    "headline": "Rewari AYUSH college ke liye panchayat zameen ki lease manzoor — Bhagwanpur me 8 acre se zyada zameen",
    "detail": "Governor ne Bhagwanpur gram panchayat ki 8 acre, 4 kanal, 10 marla zameen rajya AYUSH vibhag ko 33 saal ke liye lease par dene ka prastaav manzoor kiya hai; kiraya Re 1 per acre per saal rakha gaya hai aur saath me herbal garden bhi prastaavit hai. Ye lease ki manzoori hai, college banne ya chalu hone ki khabar nahi. Seekh: college/aspatal ke naam par aas-paas plot dekhte waqt manzoori, lease execution aur asal nirman ki sthiti alag-alag check karein.",
-   "poster": "/news-posters/poster-1.svg?v=20270101-real",
+   "poster": "/news-posters/poster-3.svg?v=20270102-real",
    "source": "The Tribune",
    "url": "https://www.tribuneindia.com/news/haryana/guv-approves-lease-of-panchayat-land-for-ayush-college-in-rewari/"
   },
@@ -16,7 +34,7 @@
    "tag": "Gurugram · Metro",
    "headline": "Gurugram Metro par ped-kaatne ke sakht niyam ka asar pad sakta hai — GMRL High Court se rahat maangne ki taiyaari me",
    "detail": "28.5 km Millennium City Centre–Cyber City line par ped kaatne se pehle compensatory plantation wale High Court niyamon par GMRL spashtata aur rahat ke liye Punjab and Haryana High Court jaane ki taiyaari kar raha hai. Phase-1 ka civil kaam lagbhag 37% bataya gaya hai, Phase-2 ki tender opening 12 January 2027 hai, aur GMRL ne koi nayi timeline jaari nahi ki hai. Seekh: metro ke naam par ghar/plot lete waqt tender, clearance aur asal nirman ki sthiti kagaz par check karein; completion ki taareekh ko pakka vaada na samjhein.",
-   "poster": "/news-posters/poster-2.svg?v=20270101-real",
+   "poster": "/news-posters/poster-4.svg?v=20270102-real",
    "source": "Magicbricks",
    "url": "https://www.magicbricks.com/news/timeline-for-construction-of-gurugram-metro-may-be-delayed-check-phase-1-and-phase-2-status-jkmb/153917.html"
   },
@@ -25,7 +43,7 @@
    "tag": "Delhi-Mumbai Expressway",
    "headline": "Delhi-Mumbai Expressway: do contractors par 2 saal ke ban ko Delhi High Court ne barkarar rakha",
    "detail": "Delhi High Court ne NHAI ke do contractors ko do saal tak uske projects me hissa lene se rokne ke faisle ko barkarar rakha hai. Ek mamle me Rajasthan ke Delhi-Vadodara hisse me deri aur gambhir nirman kamiyan batayi gayi, dusre me badha-chadha experience certificate dene ka aarop tha. Seekh: expressway corridor me plot lete waqt ghoshna aur naksha hi nahi, asal sadak ki haalat aur chalu entry-exit khud jaakar dekhein.",
-   "poster": "/news-posters/poster-3.svg?v=20270101-real",
+   "poster": "/news-posters/poster-5.svg?v=20270102-real",
    "source": "The Tribune",
    "url": "https://www.tribuneindia.com/news/delhi/hc-upholds-2-year-ban-on-two-delhi-mumbai-eway-contractors-2/"
   },
@@ -34,27 +52,9 @@
    "tag": "Rewari · AIIMS / RRTS",
    "headline": "Rewari AIIMS ROB tender me koi agency nahi aayi — Delhi-Bawal RRTS ko Cabinet me laane ki maang uthi",
    "detail": "Majra me ban rahe AIIMS ko NH-11 se jodne wale ROB aur trumpet flyover ke tender me kisi agency ne ruchi nahi dikhayi; kendriya mantri Rao Inderjit Singh ne CM se project ki seedhi nigrani aur Delhi-Bawal RRTS ko jald Cabinet me rakhne ki maang ki. Seekh: AIIMS/RRTS ke naam par plot lete waqt manzoori, tender aur asal kaam ki haalat alag-alag check karein — ghoshna matlab sadak ya train taiyaar nahi.",
-   "poster": "/news-posters/poster-4.svg?v=20270101-real",
+   "poster": "/news-posters/poster-6.svg?v=20270102-real",
    "source": "Amar Ujala",
    "url": "https://www.amarujala.com/haryana/rewari/no-agency-bid-for-the-aiims-project-tender-union-minister-raised-the-issue-before-the-cm-rewari-news-c-198-1-rew1003-251231-2026-12-30"
-  },
-  {
-   "date": "29 Dec 2026",
-   "tag": "NH-48 · Bilaspur Flyover",
-   "headline": "NH-48 Bilaspur flyover: Delhi ki taraf wali carriageway 1 January se khulne ki ghoshna",
-   "detail": "NHAI ke mutabik Delhi-Jaipur highway par Bilaspur flyover ki Delhi-bound carriageway 1 January ko traffic ke liye khulegi; Jaipur-bound carriageway 7 December ko khul chuki hai. NHAI adhikari ke mutabik peak hours me is hisse ko paar karne me 35-40 minute lagte the aur khuli hui disha me ye samay 3-4 minute reh gaya hai. Seekh: highway ke paas plot lete waqt sirf flyover ki ghoshna nahi, apne gaon/sector se service road, U-turn aur asal entry-exit khud jaakar check karein.",
-   "poster": "/news-posters/poster-5.svg?v=20270101-real",
-   "source": "Hindustan Times",
-   "url": "https://htsyndication.com/ht-gurgaon/article/bilaspur-flyover-carriageway-to-open-for-delhi-traffic-on-jan-1/107490267"
-  },
-  {
-   "date": "29 Dec 2026",
-   "tag": "Haryana · HSVP Policy",
-   "headline": "Haryana me lease par plot ki nayi policy aayegi — naye sector bhi basenge",
-   "detail": "CM Nayab Singh Saini ne HSVP board meeting me shehri ilakon me lease par plot aur commercial showroom ke liye nayi policy banane ke nirdesh diye. Jind-Sirsa samet kai shehron me kisanon ne e-Bhoomi portal par zameen dene ki sahmati di hai; HSVP ka 2026-27 budget bhi manzoor hua, jisme naye sectoron ke liye alag pravdhan hai. Policy ki shartein, rate aur aavedan ki date abhi ghoshit nahi — kisi daave par paisa na lagayein.",
-   "poster": "/news-posters/poster-6.svg?v=20270101-real",
-   "source": "Dainik Jagran",
-   "url": "https://www.jagran.com/haryana/panchkula-haryana-new-policy-lease-plots-commercial-showrooms-soon-40485002.html"
   }
  ]
 }
